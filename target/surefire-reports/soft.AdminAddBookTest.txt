@@ -1,0 +1,38 @@
+-------------------------------------------------------------------------------
+Test set: soft.AdminAddBookTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.281 s <<< FAILURE! -- in soft.AdminAddBookTest
+soft.AdminAddBookTest.testEmptyFields -- Time elapsed: 0.002 s <<< FAILURE!
+org.mockito.exceptions.verification.NeverWantedButInvoked: 
+
+bookService.addBook(<any modl.Book>);
+Never wanted here:
+-> at service.BookService.addBook(BookService.java:56)
+But invoked here:
+-> at soft.AdminAddBook.handleAddBook(AdminAddBook.java:167) with arguments: [modl.Book@5b1cedfd]
+
+	at service.BookService.addBook(BookService.java:56)
+	at soft.AdminAddBookTest.testEmptyFields(AdminAddBookTest.java:149)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+soft.AdminAddBookTest.testSQLException -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.RuntimeException: DB error
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)
+	at soft.AdminAddBookTest.testSQLException(AdminAddBookTest.java:108)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+Caused by: java.lang.RuntimeException: DB error
+	at service.BookService.addBook(BookService.java:56)
+	at soft.AdminAddBook.handleAddBook(AdminAddBook.java:167)
+	at soft.AdminAddBook.handleAddBookForTest(AdminAddBook.java:141)
+	at soft.AdminAddBookTest.lambda$testSQLException$2(AdminAddBookTest.java:108)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	... 6 more
+

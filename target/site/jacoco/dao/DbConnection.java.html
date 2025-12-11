@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DbConnection.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">DbConnection.java</span></div><h1>DbConnection.java</h1><pre class="source lang-java linenums">package dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+/**
+ * DbConnection handles the creation and management of the database connection.
+ * Provides a method to obtain a Connection object to the PostgreSQL database.
+ * 
+ * @author khadeja and masa 
+ * @version 1.0
+ * @since 2025
+ */
+<span class="fc" id="L15">public class DbConnection  {</span>
+	
+	private static DbConnection instance;
+	private static final String URL = &quot;jdbc:postgresql://localhost:5432/postgres&quot;;
+	private static final String USER = &quot;postgres&quot;;
+	private static final String PASSWORD = &quot;123456&quot;;
+
+	private  Connection connection;
+	
+	public static synchronized DbConnection getInstance() {
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">        if (instance == null ) {</span>
+<span class="fc" id="L26">                    instance = new DbConnection();     </span>
+           
+        }
+<span class="fc" id="L29">        return instance;</span>
+    }
+	/**
+     * Obtains a Connection to the PostgreSQL database.
+     * If the connection is already established and open, it returns the existing connection.
+     * 
+     * @return a valid Connection object to the database
+     * @throws SQLException if a database access error occurs
+     */
+	public Connection getConnection() throws SQLException {
+<span class="pc bpc" id="L39" title="1 of 4 branches missed.">		if (connection == null || connection.isClosed()) {</span>
+			try {
+<span class="fc" id="L41">				connection = DriverManager.getConnection(URL, USER, PASSWORD);</span>
+<span class="fc" id="L42">				System.out.println(&quot;Database connected successfully.&quot;);</span>
+<span class="nc" id="L43">			} catch (Exception e) {</span>
+<span class="nc" id="L44">				e.printStackTrace();</span>
+<span class="nc" id="L45">				System.out.println(&quot;Failed to connect to the database.&quot;);</span>
+<span class="fc" id="L46">			}</span>
+		}
+<span class="fc" id="L48">		return connection;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

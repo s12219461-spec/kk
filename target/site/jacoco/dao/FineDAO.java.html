@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FineDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">FineDAO.java</span></div><h1>FineDAO.java</h1><pre class="source lang-java linenums">package dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JOptionPane;
+
+import modl.Fine;
+
+/**
+ * FineDAO handles all database operations related to fines in the library system.
+ * Provides methods to insert, retrieve, and delete fines.
+ * 
+ * @author khadeja  and masa 
+ * @version 1.0
+ * @since 2025
+ */
+<span class="fc" id="L22">public class FineDAO extends BaseDAO {</span>
+
+	 /**
+     * Deletes a fine by its ID.
+     *
+     * @param fineid the ID of the fine to delete
+     * @return true if the fine was successfully deleted, false otherwise
+     */
+	public boolean deletefine(int fineid) {
+
+<span class="fc" id="L32">		String sql = &quot;DELETE FROM public.fines WHERE fine_id = ?&quot;;</span>
+
+<span class="fc" id="L34">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L36">			ps.setInt(1, fineid);</span>
+
+<span class="fc" id="L38">			int rowsAffected = ps.executeUpdate();</span>
+
+<span class="fc bfc" id="L40" title="All 2 branches covered.">			return rowsAffected &gt; 0;</span>
+
+<span class="fc" id="L42">		} catch (SQLException e) {</span>
+<span class="fc" id="L43">			e.printStackTrace();</span>
+		}
+
+<span class="fc" id="L46">		return false;</span>
+	}
+	 /**
+     * Retrieves all fines for a specific loan.
+     *
+     * @param loanid the ID of the loan
+     * @return a list of Fine objects associated with the loan
+     */
+	public List&lt;Fine&gt; findeAllFines(int loanid) {
+<span class="fc" id="L55">		List&lt;Fine&gt; fines = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L57">		String sql = &quot;SELECT * FROM public.fines WHERE loan_id = ?&quot;;</span>
+
+<span class="fc" id="L59">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L61">			ps.setInt(1, loanid);</span>
+<span class="fc" id="L62">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="fc bfc" id="L64" title="All 2 branches covered.">			while (rs.next()) {</span>
+<span class="fc" id="L65">				Fine fine = new Fine(rs.getInt(&quot;fine_id&quot;), rs.getInt(&quot;loan_id&quot;), rs.getInt(&quot;amount&quot;),</span>
+<span class="fc" id="L66">						rs.getBoolean(&quot;status&quot;),</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">						rs.getDate(&quot;issued_date&quot;) != null ? rs.getDate(&quot;issued_date&quot;).toLocalDate() : null);</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">				if (fine != null) {</span>
+<span class="fc" id="L69">					fines.add(fine);</span>
+				}
+<span class="fc" id="L71">			}</span>
+<span class="fc" id="L72">		} catch (SQLException e) {</span>
+<span class="fc" id="L73">			e.printStackTrace();</span>
+<span class="fc" id="L74">		}</span>
+
+<span class="fc" id="L76">		return fines;</span>
+	}
+	/**
+     * Finds a fine by its ID.
+     *
+     * @param id the fine ID
+     * @return the Fine object if found, null otherwise
+     */
+	public Fine findeFineByFineId(int id) {
+
+<span class="fc" id="L86">		String sql = &quot;SELECT * FROM public.fines WHERE fine_id = ?&quot;;</span>
+
+<span class="fc" id="L88">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L90">			ps.setInt(1, id);</span>
+<span class="fc" id="L91">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="fc bfc" id="L93" title="All 2 branches covered.">			if (rs.next()) {</span>
+<span class="fc" id="L94">				return new Fine(rs.getInt(&quot;fine_id&quot;), rs.getInt(&quot;loan_id&quot;), rs.getInt(&quot;amount&quot;),</span>
+<span class="fc" id="L95">						rs.getBoolean(&quot;status&quot;),</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">						rs.getDate(&quot;issued_date&quot;) != null ? rs.getDate(&quot;issued_date&quot;).toLocalDate() : null);</span>
+
+			}
+<span class="pc bpc" id="L99" title="2 of 4 branches missed.">		} catch (SQLException e) {</span>
+<span class="fc" id="L100">			e.printStackTrace();</span>
+<span class="fc" id="L101">		}</span>
+<span class="fc" id="L102">		return null;</span>
+
+	}
+	 /**
+     * Finds a user's fine by loan ID.
+     *
+     * @param id the loan ID
+     * @return the Fine object if found, null otherwise
+     */
+	public Fine findeuserFines(int id) {
+
+<span class="fc" id="L113">		String sql = &quot;SELECT * FROM public.fines WHERE loan_id = ?&quot;;</span>
+
+<span class="fc" id="L115">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L117">			ps.setInt(1, id);</span>
+<span class="fc" id="L118">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="fc bfc" id="L120" title="All 2 branches covered.">			if (rs.next()) {</span>
+<span class="fc" id="L121">				return new Fine(rs.getInt(&quot;fine_id&quot;), rs.getInt(&quot;loan_id&quot;), rs.getInt(&quot;amount&quot;),</span>
+<span class="fc" id="L122">						rs.getBoolean(&quot;status&quot;),</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">						rs.getDate(&quot;issued_date&quot;) != null ? rs.getDate(&quot;issued_date&quot;).toLocalDate() : null);</span>
+
+			}
+<span class="pc bpc" id="L126" title="2 of 4 branches missed.">		} catch (SQLException e) {</span>
+<span class="fc" id="L127">			e.printStackTrace();</span>
+<span class="fc" id="L128">		}</span>
+<span class="fc" id="L129">		return null;</span>
+
+	}
+	/**
+     * Inserts a new fine into the database.
+     *
+     * @param fine the Fine object to insert
+     */
+	public void insertFine(Fine fine) {
+<span class="fc" id="L138">		String sql = &quot;INSERT INTO public.fines (loan_id , amount , issued_date , status ) VALUES (?, ?, ? , ?)&quot;;</span>
+<span class="fc" id="L139">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+<span class="fc" id="L140">			con.setAutoCommit(true);</span>
+
+<span class="fc" id="L142">			ps.setInt(1, fine.getLoanId());</span>
+<span class="fc" id="L143">			ps.setInt(2, fine.getAmount());</span>
+
+<span class="fc" id="L145">			ps.setDate(3, java.sql.Date.valueOf(fine.getDateIssued()));</span>
+<span class="fc" id="L146">			ps.setBoolean(4, fine.getstatus());</span>
+
+<span class="fc" id="L148">			ps.executeUpdate();</span>
+
+		}
+
+<span class="fc" id="L152">		catch (SQLException e) {</span>
+<span class="fc" id="L153">			JOptionPane.showMessageDialog(null, e.getMessage());</span>
+<span class="fc" id="L154">		}</span>
+<span class="fc" id="L155">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

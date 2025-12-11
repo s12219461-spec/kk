@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserFines.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">UserFines.java</span></div><h1>UserFines.java</h1><pre class="source lang-java linenums">
+package soft;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.util.List;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+import modl.Fine;
+import service.FineService;
+import service.PayFineService;
+
+public class UserFines extends JFrame {
+
+    // === الكلاسات الداخلية تبقى كما هي ===
+    private class SwingAction extends AbstractAction {
+<span class="fc" id="L22">        public SwingAction() {</span>
+<span class="fc" id="L23">            putValue(NAME, &quot;&lt;--&quot;); </span>
+<span class="fc" id="L24">            putValue(SHORT_DESCRIPTION, &quot;get back&quot;);</span>
+<span class="fc" id="L25">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="nc" id="L29">            UserMain searchFrame = new UserMain();</span>
+<span class="nc" id="L30">            searchFrame.setVisible(true);</span>
+<span class="nc" id="L31">            searchFrame.setLocationRelativeTo(null);</span>
+<span class="nc" id="L32">            UserFines.this.dispose();</span>
+<span class="nc" id="L33">        }</span>
+    } 
+
+    private class SwingAction_1 extends AbstractAction {
+<span class="fc" id="L37">        public SwingAction_1() {</span>
+<span class="fc" id="L38">            putValue(NAME, &quot;Pay and return book&quot;);</span>
+<span class="fc" id="L39">            putValue(SHORT_DESCRIPTION, &quot;Some short description&quot;);</span>
+<span class="fc" id="L40">        }</span>
+
+        public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L43">            String fineid = fineID.getText().trim();</span>
+<span class="fc" id="L44">            String userid = userID.getText().trim();</span>
+
+<span class="fc" id="L46">            PayFineService f = createPayFineService(); // استخدم الدالة القابلة لإعادة التعريف</span>
+<span class="fc" id="L47">            String message = f.payfine(userid, fineid);</span>
+
+<span class="nc" id="L49">            showMessageDialog(message); // استخدم الدالة القابلة لإعادة التعريف</span>
+<span class="nc" id="L50">        }</span>
+    }
+
+    private class SwingAction_2 extends AbstractAction {
+<span class="fc" id="L54">        public SwingAction_2() {</span>
+<span class="fc" id="L55">            putValue(NAME, &quot;see recorde&quot;);</span>
+<span class="fc" id="L56">            putValue(SHORT_DESCRIPTION, &quot;Some short description&quot;);</span>
+<span class="fc" id="L57">        }</span>
+
+        public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L60">            String userid = userID.getText().trim();</span>
+<span class="fc" id="L61">            FineService fineservice = createFineService(); // استخدم الدالة القابلة لإعادة التعريف</span>
+<span class="fc" id="L62">            List&lt;Fine&gt; fines = fineservice.findeAlluserfines(userid);</span>
+
+<span class="fc" id="L64">            makeatablelist(fines);</span>
+<span class="fc" id="L65">        }</span>
+    }
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+<span class="fc" id="L70">    private final Action action = new SwingAction();</span>
+<span class="fc" id="L71">    protected final Action action_1 = new SwingAction_1(); // يمكن الوصول للاختبارات</span>
+<span class="fc" id="L72">    protected final Action action_2 = new SwingAction_2(); // يمكن الوصول للاختبارات</span>
+    JTextField userID;
+    JTextField fineID;
+    private JPanel table_1;
+
+<span class="fc" id="L77">    public UserFines() {</span>
+<span class="fc" id="L78">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L79">        setBounds(100, 100, 811, 569);</span>
+<span class="fc" id="L80">        contentPane = new JPanel();</span>
+<span class="fc" id="L81">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L82">        contentPane.setForeground(new Color(250, 250, 210));</span>
+<span class="fc" id="L83">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L84">        setContentPane(contentPane);</span>
+<span class="fc" id="L85">        contentPane.setLayout(null);</span>
+
+<span class="fc" id="L87">        JPanel bane1 = new JPanel();</span>
+<span class="fc" id="L88">        bane1.setBackground(new Color(189, 183, 107));</span>
+<span class="fc" id="L89">        bane1.setBounds(10, 297, 778, 225);</span>
+<span class="fc" id="L90">        contentPane.add(bane1);</span>
+
+<span class="fc" id="L92">        table_1 = new JPanel();</span>
+<span class="fc" id="L93">        table_1.setForeground(new Color(139, 69, 19));</span>
+<span class="fc" id="L94">        bane1.add(table_1);</span>
+<span class="fc" id="L95">        table_1.setLayout(new BorderLayout());</span>
+<span class="fc" id="L96">        table_1.setBackground(new Color(143, 188, 143));</span>
+
+<span class="fc" id="L98">        JButton btnNewButton = new JButton(&quot;&lt;--&quot;);</span>
+<span class="fc" id="L99">        btnNewButton.setAction(action);</span>
+<span class="fc" id="L100">        btnNewButton.setBounds(10, 10, 67, 19);</span>
+<span class="fc" id="L101">        btnNewButton.setForeground(new Color(85, 107, 47));</span>
+<span class="fc" id="L102">        btnNewButton.setFont(new Font(&quot;Tahoma&quot;, Font.BOLD, 15));</span>
+<span class="fc" id="L103">        btnNewButton.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L104">        contentPane.add(btnNewButton);</span>
+
+<span class="fc" id="L106">        userID = new JTextField();</span>
+<span class="fc" id="L107">        userID.setForeground(new Color(210, 180, 140));</span>
+<span class="fc" id="L108">        userID.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L109">        userID.setHorizontalAlignment(SwingConstants.CENTER);</span>
+<span class="fc" id="L110">        userID.setText(&quot;inter your id&quot;);</span>
+<span class="fc" id="L111">        userID.setBounds(233, 57, 315, 30);</span>
+<span class="fc" id="L112">        contentPane.add(userID);</span>
+<span class="fc" id="L113">        userID.setColumns(10);</span>
+
+<span class="fc" id="L115">        JButton btnNewButton_1_1 = new JButton(&quot;show all fines &quot;);</span>
+<span class="fc" id="L116">        btnNewButton_1_1.setAction(action_2);</span>
+<span class="fc" id="L117">        btnNewButton_1_1.setBackground(new Color(210, 180, 140));</span>
+<span class="fc" id="L118">        btnNewButton_1_1.setForeground(new Color(143, 188, 143));</span>
+<span class="fc" id="L119">        btnNewButton_1_1.setFont(new Font(&quot;Sitka Text&quot;, Font.PLAIN, 16));</span>
+<span class="fc" id="L120">        btnNewButton_1_1.setBounds(578, 273, 153, 20);</span>
+<span class="fc" id="L121">        contentPane.add(btnNewButton_1_1);</span>
+
+<span class="fc" id="L123">        fineID = new JTextField();</span>
+<span class="fc" id="L124">        fineID.setHorizontalAlignment(SwingConstants.CENTER);</span>
+<span class="fc" id="L125">        fineID.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L126">        fineID.setForeground(new Color(210, 180, 140));</span>
+<span class="fc" id="L127">        fineID.setText(&quot;inter fine id to pay&quot;);</span>
+<span class="fc" id="L128">        fineID.setBounds(291, 176, 193, 24);</span>
+<span class="fc" id="L129">        contentPane.add(fineID);</span>
+<span class="fc" id="L130">        fineID.setColumns(10);</span>
+
+<span class="fc" id="L132">        JButton btnNewButton_2 = new JButton(&quot;pay&quot;);</span>
+<span class="fc" id="L133">        btnNewButton_2.setAction(action_1);</span>
+<span class="fc" id="L134">        btnNewButton_2.setBackground(new Color(210, 180, 140));</span>
+<span class="fc" id="L135">        btnNewButton_2.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L136">        btnNewButton_2.setForeground(new Color(143, 188, 143));</span>
+<span class="fc" id="L137">        btnNewButton_2.setBounds(269, 146, 239, 20);</span>
+<span class="fc" id="L138">        contentPane.add(btnNewButton_2);</span>
+<span class="fc" id="L139">    }</span>
+
+    // === الدوال الجديدة للاختبارات ===
+    protected FineService createFineService() {
+<span class="nc" id="L143">        return new FineService();</span>
+    }
+
+    protected PayFineService createPayFineService() {
+<span class="nc" id="L147">        return new PayFineService(null);</span>
+    }
+
+    protected void showMessageDialog(Object message) {
+<span class="nc" id="L151">        JOptionPane.showMessageDialog(this, message);</span>
+<span class="nc" id="L152">    }</span>
+
+    public void makeatablelist(List&lt;Fine&gt; fines) {
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">        if (fines != null &amp;&amp; !fines.isEmpty()) {</span>
+<span class="nc" id="L156">            String[] columnNames = { &quot;fineid&quot;, &quot;loanid&quot;, &quot;amount&quot;, &quot;isuee_date&quot;, &quot;status&quot; };</span>
+<span class="nc" id="L157">            Object[][] data = new Object[fines.size()][5];</span>
+
+<span class="nc bnc" id="L159" title="All 2 branches missed.">            for (int i = 0; i &lt; fines.size(); i++) {</span>
+<span class="nc" id="L160">                Fine f = fines.get(i);</span>
+<span class="nc" id="L161">                data[i][0] = f.getFineId();</span>
+<span class="nc" id="L162">                data[i][1] = f.getLoanId();</span>
+<span class="nc" id="L163">                data[i][2] = f.getAmount();</span>
+<span class="nc" id="L164">                data[i][3] = f.getDateIssued();</span>
+<span class="nc" id="L165">                data[i][4] = f.getstatus();</span>
+            }
+<span class="nc" id="L167">            JTable table = new JTable(data, columnNames);</span>
+<span class="nc" id="L168">            JScrollPane scrollPane = new JScrollPane(table);</span>
+
+<span class="nc" id="L170">            table_1.removeAll();</span>
+<span class="nc" id="L171">            table_1.setLayout(new BorderLayout());</span>
+<span class="nc" id="L172">            table_1.add(scrollPane, BorderLayout.CENTER);</span>
+<span class="nc" id="L173">            table_1.revalidate();</span>
+<span class="nc" id="L174">            table_1.repaint();</span>
+<span class="nc" id="L175">        } else {</span>
+<span class="fc" id="L176">            showMessageDialog(&quot;No books found!&quot;);</span>
+        }
+<span class="fc" id="L178">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

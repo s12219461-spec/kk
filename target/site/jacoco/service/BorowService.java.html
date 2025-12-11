@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BorowService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">BorowService.java</span></div><h1>BorowService.java</h1><pre class="source lang-java linenums">package service;
+
+import java.util.ArrayList;
+import java.util.List;
+import modl.Fine;
+import modl.Loan;
+
+/**
+ * Service class to handle borrowing books.
+ * Responsible for checking book availability, managing fines, and processing borrow requests.
+ * 
+ * @author Khadeja and Masa
+ * @version 1.0
+ */
+public class BorowService {
+
+    private BookService bookService;
+    private FineService fineService;
+    private final LoanService loanService;
+    
+    /**
+     * Constructor with FineService and LoanService injection.
+     * 
+     * @param fineService the FineService instance
+     * @param loanService the LoanService instance
+     */
+<span class="fc" id="L27">    public BorowService(FineService fineService, LoanService loanService) {</span>
+<span class="fc" id="L28">        this.fineService = fineService;</span>
+<span class="fc" id="L29">        this.loanService = loanService;</span>
+<span class="fc" id="L30">    }</span>
+    
+    /**
+     * Constructor with BookService and FineService injection.
+     * Initializes LoanService internally.
+     * 
+     * @param bookService the BookService instance
+     * @param fineService the FineService instance
+     */
+<span class="fc" id="L39">    public BorowService(BookService bookService, FineService fineService) {</span>
+<span class="fc" id="L40">        this.loanService = new LoanService();</span>
+<span class="fc" id="L41">		this.bookService = bookService;</span>
+<span class="fc" id="L42">        this.fineService = fineService;</span>
+<span class="fc" id="L43">    }</span>
+   
+    /**
+     * Default constructor initializing FineService and LoanService.
+     */
+<span class="fc" id="L48">    public BorowService() {</span>
+<span class="fc" id="L49">        this.fineService = new FineService();</span>
+<span class="fc" id="L50">        this.loanService = new LoanService();</span>
+<span class="fc" id="L51">    }</span>
+    /**
+     * Borrow a book for a user. Creates a loan and a fine record.
+     * 
+     * @param user_id the user ID as a String
+     * @param book_id the book ID as a String
+     */
+    public void borowabook(String user_id, String book_id) {
+       
+<span class="fc" id="L60">        Loan loan = new Loan(user_id, book_id);</span>
+<span class="fc" id="L61">        int generatedLoanId = loanService.addbookloan(loan);</span>
+
+<span class="fc" id="L63">        Fine fine = new Fine(loan.getDueDate(), generatedLoanId);</span>
+<span class="fc" id="L64">        fineService.addbookFine(fine);</span>
+<span class="fc" id="L65">    }</span>
+
+    /**
+     * Process a borrow request for a user and book.
+     * Checks availability and unpaid fines before borrowing.
+     * 
+     * @param user_id the user ID as a String
+     * @param book_id the book ID as a String
+     * @return a message indicating the result of the borrow request, or null if an exception occurs
+     */
+    public String processBorrowRequest(String user_id, String book_id) {
+<span class="fc" id="L76">        int countstatustrue = 0;</span>
+<span class="fc" id="L77">        List&lt;Fine&gt; fines = new ArrayList&lt;&gt;();</span>
+
+        try {
+<span class="fc" id="L80">            Loan loan = bookService.bookAvalbltyChack(book_id);</span>
+<span class="fc" id="L81">            fines = fineService.findeAlluserfines(user_id);</span>
+
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            if (loan != null) {</span>
+<span class="fc" id="L84">                return &quot;This book is not available.&quot;;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">            } else if (!fines.isEmpty()) {</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">                for (Fine fine : fines) {</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">                    if (fine.getstatus()) countstatustrue++;</span>
+<span class="fc" id="L88">                }</span>
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">                if (countstatustrue &gt; 0) {</span>
+<span class="fc" id="L90">                    return &quot;you have one or more unpayed fines pay them to get the book &quot;;</span>
+                }
+            } else {
+<span class="fc" id="L93">                borowabook(user_id, book_id);</span>
+<span class="fc" id="L94">                return &quot;Book borrowed successfully!&quot;;</span>
+            }
+<span class="fc" id="L96">        } catch (Exception e) {</span>
+<span class="fc" id="L97">            e.printStackTrace();</span>
+<span class="fc" id="L98">            return null;</span>
+<span class="nc" id="L99">        }</span>
+<span class="nc" id="L100">        return null;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

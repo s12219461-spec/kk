@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminAddBook.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">AdminAddBook.java</span></div><h1>AdminAddBook.java</h1><pre class="source lang-java linenums">package soft;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.SQLException;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.WindowConstants;
+import javax.swing.border.EmptyBorder;
+
+import modl.Book;
+import service.BookService;
+
+public class AdminAddBook extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    //  خدمة قابلة للحقن أثناء الاختبار
+<span class="fc" id="L27">    private BookService bookServiceForTest = null;</span>
+    public void setBookServiceForTest(BookService mock) {
+<span class="fc" id="L29">        this.bookServiceForTest = mock;</span>
+<span class="fc" id="L30">    }</span>
+
+    private JPanel contentPane;
+
+    // 🔹 المتغيرات محمية لتسهيل الاختبارات
+    protected JTextField title2;
+    protected JTextField author2;
+    protected JTextField isbn2;
+    protected JTextField category2;
+    protected JTextField copies2;
+    protected JButton addButton; //  زر AddBook للوصول من التست
+
+    public static void main(String[] args) {
+<span class="nc" id="L43">        EventQueue.invokeLater(() -&gt; {</span>
+            try {
+<span class="nc" id="L45">                AdminAddBook frame = new AdminAddBook();</span>
+<span class="nc" id="L46">                frame.setVisible(true);</span>
+<span class="nc" id="L47">            } catch (Exception e) {</span>
+<span class="nc" id="L48">                e.printStackTrace();</span>
+<span class="nc" id="L49">            }</span>
+<span class="nc" id="L50">        });</span>
+<span class="nc" id="L51">    }</span>
+
+<span class="fc" id="L53">    public AdminAddBook() {</span>
+<span class="fc" id="L54">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L55">        setBounds(100, 100, 811, 569);</span>
+<span class="fc" id="L56">        contentPane = new JPanel();</span>
+<span class="fc" id="L57">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L58">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L59">        setContentPane(contentPane);</span>
+<span class="fc" id="L60">        contentPane.setLayout(null);</span>
+
+<span class="fc" id="L62">        JLabel lblTitle = new JLabel(&quot;Add Book&quot;);</span>
+<span class="fc" id="L63">        lblTitle.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L64">        lblTitle.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L65">        lblTitle.setBounds(76, 25, 200, 20);</span>
+<span class="fc" id="L66">        contentPane.add(lblTitle);</span>
+
+<span class="fc" id="L68">        JLabel lbl1 = new JLabel(&quot;Title&quot;);</span>
+<span class="fc" id="L69">        lbl1.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L70">        lbl1.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L71">        lbl1.setBounds(0, 94, 142, 14);</span>
+<span class="fc" id="L72">        contentPane.add(lbl1);</span>
+
+<span class="fc" id="L74">        JLabel lbl2 = new JLabel(&quot;Author&quot;);</span>
+<span class="fc" id="L75">        lbl2.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L76">        lbl2.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L77">        lbl2.setBounds(0, 144, 101, 14);</span>
+<span class="fc" id="L78">        contentPane.add(lbl2);</span>
+
+<span class="fc" id="L80">        JLabel lbl3 = new JLabel(&quot;ISBN&quot;);</span>
+<span class="fc" id="L81">        lbl3.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L82">        lbl3.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L83">        lbl3.setBounds(0, 193, 101, 14);</span>
+<span class="fc" id="L84">        contentPane.add(lbl3);</span>
+
+<span class="fc" id="L86">        JLabel lbl4 = new JLabel(&quot;Category&quot;);</span>
+<span class="fc" id="L87">        lbl4.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L88">        lbl4.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L89">        lbl4.setBounds(0, 240, 150, 14);</span>
+<span class="fc" id="L90">        contentPane.add(lbl4);</span>
+
+<span class="fc" id="L92">        JLabel lbl5 = new JLabel(&quot;Copies&quot;);</span>
+<span class="fc" id="L93">        lbl5.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L94">        lbl5.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L95">        lbl5.setBounds(0, 287, 120, 14);</span>
+<span class="fc" id="L96">        contentPane.add(lbl5);</span>
+
+<span class="fc" id="L98">        title2 = new JTextField();</span>
+<span class="fc" id="L99">        title2.setBounds(147, 94, 166, 20);</span>
+<span class="fc" id="L100">        contentPane.add(title2);</span>
+
+<span class="fc" id="L102">        author2 = new JTextField();</span>
+<span class="fc" id="L103">        author2.setBounds(147, 144, 166, 20);</span>
+<span class="fc" id="L104">        contentPane.add(author2);</span>
+
+<span class="fc" id="L106">        isbn2 = new JTextField();</span>
+<span class="fc" id="L107">        isbn2.setBounds(147, 193, 166, 20);</span>
+<span class="fc" id="L108">        contentPane.add(isbn2);</span>
+
+<span class="fc" id="L110">        category2 = new JTextField();</span>
+<span class="fc" id="L111">        category2.setBounds(147, 240, 166, 20);</span>
+<span class="fc" id="L112">        contentPane.add(category2);</span>
+
+<span class="fc" id="L114">        copies2 = new JTextField();</span>
+<span class="fc" id="L115">        copies2.setBounds(147, 287, 166, 20);</span>
+<span class="fc" id="L116">        contentPane.add(copies2);</span>
+
+<span class="fc" id="L118">        addButton = new JButton(&quot;Add Book&quot;);</span>
+<span class="fc" id="L119">        addButton.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L120">        addButton.setForeground(new Color(96, 77, 49));</span>
+<span class="fc" id="L121">        addButton.setBounds(393, 345, 172, 23);</span>
+<span class="fc" id="L122">        contentPane.add(addButton);</span>
+
+<span class="fc" id="L124">        addButton.addActionListener(new ActionListener() {</span>
+            @Override
+            public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L127">                handleAddBook();</span>
+<span class="fc" id="L128">            }</span>
+        });
+<span class="fc" id="L130">    }</span>
+
+    //  يرجع الخدمة الحقيقية أو الـ mock أثناء الاختبار
+    private BookService getBookService() throws SQLException {
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">        if (bookServiceForTest != null)</span>
+<span class="fc" id="L135">            return bookServiceForTest;</span>
+<span class="nc" id="L136">        return new BookService();</span>
+    }
+
+    //  تسهّل الاختبار
+    public void handleAddBookForTest() {
+<span class="fc" id="L141">        handleAddBook();</span>
+<span class="fc" id="L142">    }</span>
+
+    private void handleAddBook() {
+<span class="fc" id="L145">        String title = title2.getText().trim();</span>
+<span class="fc" id="L146">        String author = author2.getText().trim();</span>
+<span class="fc" id="L147">        String isbn = isbn2.getText().trim();</span>
+<span class="fc" id="L148">        String category = category2.getText().trim();</span>
+
+<span class="fc bfc" id="L150" title="All 2 branches covered.">        if (isbn.isEmpty()) {</span>
+<span class="fc" id="L151">            JOptionPane.showMessageDialog(this, &quot;ISBN cannot be empty!&quot;);</span>
+<span class="fc" id="L152">            return;</span>
+        }
+
+        int copies;
+        try {
+<span class="fc" id="L157">            copies = Integer.parseInt(copies2.getText().trim());</span>
+<span class="fc" id="L158">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L159">            JOptionPane.showMessageDialog(this, &quot;Copies must be a valid number.&quot;);</span>
+<span class="fc" id="L160">            return;</span>
+<span class="fc" id="L161">        }</span>
+
+<span class="fc" id="L163">        Book book = new Book(title, author, isbn, category, copies);</span>
+
+        try {
+<span class="fc" id="L166">            BookService service = getBookService();</span>
+<span class="fc" id="L167">            String msg = service.addBook(book);</span>
+
+<span class="fc" id="L169">            JOptionPane.showMessageDialog(this, msg);</span>
+
+<span class="fc bfc" id="L171" title="All 2 branches covered.">            if (&quot;Book added successfully!&quot;.equals(msg)) {</span>
+<span class="fc" id="L172">                title2.setText(&quot;&quot;);</span>
+<span class="fc" id="L173">                author2.setText(&quot;&quot;);</span>
+<span class="fc" id="L174">                isbn2.setText(&quot;&quot;);</span>
+<span class="fc" id="L175">                category2.setText(&quot;&quot;);</span>
+<span class="fc" id="L176">                copies2.setText(&quot;&quot;);</span>
+            }
+
+<span class="nc" id="L179">        } catch (SQLException e) {</span>
+<span class="nc" id="L180">            JOptionPane.showMessageDialog(this, &quot;Database error: &quot; + e.getMessage());</span>
+<span class="fc" id="L181">        }</span>
+<span class="fc" id="L182">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

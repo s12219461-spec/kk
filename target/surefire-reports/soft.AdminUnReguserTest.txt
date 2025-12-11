@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: soft.AdminUnReguserTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 1.509 s <<< FAILURE! -- in soft.AdminUnReguserTest
+soft.AdminUnReguserTest.testOpenUserSelectionDialogCancelOption -- Time elapsed: 0.007 s <<< FAILURE!
+Wanted but not invoked:
+unRegUserService.getEligibleUsers();
+-> at service.UnRegUserService.getEligibleUsers(UnRegUserService.java:38)
+Actually, there were zero interactions with this mock.
+
+	at service.UnRegUserService.getEligibleUsers(UnRegUserService.java:38)
+	at soft.AdminUnReguserTest.testOpenUserSelectionDialogCancelOption(AdminUnReguserTest.java:210)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+soft.AdminUnReguserTest.testOpenUserSelectionDialogNoSelection -- Time elapsed: 1.355 s <<< FAILURE!
+Wanted but not invoked:
+unRegUserService.getEligibleUsers();
+-> at service.UnRegUserService.getEligibleUsers(UnRegUserService.java:38)
+Actually, there were zero interactions with this mock.
+
+	at service.UnRegUserService.getEligibleUsers(UnRegUserService.java:38)
+	at soft.AdminUnReguserTest.testOpenUserSelectionDialogNoSelection(AdminUnReguserTest.java:176)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+

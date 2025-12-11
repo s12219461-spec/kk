@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoanService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">LoanService.java</span></div><h1>LoanService.java</h1><pre class="source lang-java linenums">package service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import dao.LoansDAO;
+import modl.Loan;
+
+/**
+ * 
+ * LoanService handles all loan-related operations in the system,
+ * such as adding loans, finding loans, and updating loan status.
+ * 
+ * @author khadeja and masa
+ * 
+ * 
+ * */
+<span class="fc" id="L19">public class LoanService {</span>
+
+	 /**
+     * Adds a new loan for a user and a book.
+     * 
+     * @param loan Loan object containing user ID, book ID, and loan/due dates
+     * @return The generated loan ID from the database
+     * @throws IllegalArgumentException if the book ID or user ID is missing
+     */
+	public int addbookloan(Loan loan) {
+<span class="pc bpc" id="L29" title="1 of 4 branches missed.">		if (loan.getBookId() == null || loan.getBookId() == 0) {</span>
+<span class="fc" id="L30">			throw new IllegalArgumentException(&quot;Book ID cannot be empty!&quot;);</span>
+
+		}
+<span class="pc bpc" id="L33" title="1 of 4 branches missed.">		if (loan.getUserId() == null || loan.getUserId() == 0) {</span>
+<span class="fc" id="L34">			throw new IllegalArgumentException(&quot;User ID cannot be empty!&quot;);</span>
+		}
+
+<span class="fc" id="L37">		LoansDAO l = new LoansDAO();</span>
+<span class="fc" id="L38">		return l.insertintloan(loan);</span>
+
+	}
+	
+	/**
+     * Checks for overdue loans in the system.
+     * Currently prints a message and can be extended to mark overdue fines.
+     */
+	private void checkOverdueLoans() {
+<span class="nc" id="L47">		System.out.println(&quot;Checking for overdue loans... &quot; + LocalDate.now());</span>
+
+<span class="nc" id="L49">		LoansDAO r = new LoansDAO();</span>
+/*
+		 r.allOverDueLoans(); */
+<span class="nc" id="L52">	}</span>
+
+	/**
+     * Retrieves all loans for a specific user.
+     * 
+     * @param userid The ID of the user
+     * @return List of Loan objects for the user; empty list if none found
+     */
+	public List&lt;Loan&gt; findeAllUserLoans(int userid) {
+<span class="fc" id="L61">		List&lt;Loan&gt; loans = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L63">		LoansDAO loansdao = new LoansDAO();</span>
+<span class="fc" id="L64">		loans = loansdao.findeLoanByUserId(userid);</span>
+<span class="fc" id="L65">		return loans;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

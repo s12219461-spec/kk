@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: soft.UserFinesTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.305 s <<< FAILURE! -- in soft.UserFinesTest
+soft.UserFinesTest.testShowAllFinesWithData -- Time elapsed: 0.109 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <null> but was: <No books found!>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:30)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:279)
+	at soft.UserFinesTest.testShowAllFinesWithData(UserFinesTest.java:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+soft.UserFinesTest.testPayFineSuccess -- Time elapsed: 0.120 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "Object.toString()" because "message" is null
+	at soft.UserFinesTest$1.showMessageDialog(UserFinesTest.java:47)
+	at soft.UserFines$SwingAction_1.actionPerformed(UserFines.java:49)
+	at soft.UserFinesTest.testPayFineSuccess(UserFinesTest.java:74)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+

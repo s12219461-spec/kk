@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogInService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">LogInService.java</span></div><h1>LogInService.java</h1><pre class="source lang-java linenums">package service;
+
+import dao.AdminDAO;
+import dao.UserDAO;
+import modl.Admin;
+import modl.User;
+
+/**
+ * 
+ *  Service class to handle login functionality for both Admins and Users.
+ * Validates input, checks email format, and verifies credentials against the database.
+ 
+ * @author khadeja and masa
+ * 
+ * 
+ **/
+<span class="fc" id="L17">public class LogInService {</span>
+
+	 /**
+     * Handles login for a user or admin.
+     * 
+     * @param email    The email of the user/admin
+     * @param password The password (expected as a numeric string)
+     * @return A string indicating the result:
+     *         - &quot;ADMIN&quot; if an admin with matching credentials is found
+     *         - &quot;USER&quot; if a user with matching credentials is found
+     *         - Error message if input is invalid or no match found
+     */
+	public String handleLogin(String email, String password) {
+
+		
+<span class="fc bfc" id="L32" title="All 8 branches covered.">		if (email == null || email.trim().isEmpty() || password == null || password.trim().isEmpty()) {</span>
+<span class="fc" id="L33">			return &quot;Please enter both email and password.&quot;;</span>
+		}
+
+		
+<span class="fc bfc" id="L37" title="All 2 branches covered.">		if (!email.matches(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.(com|org|net)$&quot;)) {</span>
+<span class="fc" id="L38">			return &quot;Email must end with .com, .org, or .net (e.g. name@example.com)&quot;;</span>
+		}
+
+		
+		int id;
+		try {
+<span class="fc" id="L44">			id = Integer.parseInt(password);</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">			if (id &lt;= 0) {</span>
+<span class="fc" id="L46">				return &quot;Password must be a positive number.&quot;;</span>
+			}
+<span class="fc" id="L48">		} catch (NumberFormatException ex) {</span>
+<span class="fc" id="L49">			return &quot;Password must be a number.&quot;;</span>
+<span class="fc" id="L50">		}</span>
+
+		
+		try {
+<span class="fc" id="L54">			AdminDAO adminDAO = new AdminDAO();</span>
+<span class="fc" id="L55">			UserDAO userDAO = new UserDAO();</span>
+
+			
+<span class="fc" id="L58">			Admin admin = adminDAO.findByIdAndEmail(id, email);</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">			if (admin != null)</span>
+<span class="fc" id="L60">				return &quot;ADMIN&quot;;</span>
+
+			
+<span class="fc" id="L63">			User user = userDAO.findByIdAndEmail(id, email);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">			if (user != null)</span>
+<span class="fc" id="L65">				return &quot;USER&quot;;</span>
+
+<span class="fc" id="L67">			return &quot;No matching user or admin found.&quot;;</span>
+
+<span class="fc" id="L69">		} catch (Exception e) { </span>
+<span class="fc" id="L70">			e.printStackTrace();</span>
+<span class="fc" id="L71">			return &quot;Database error occurred.&quot;;</span>
+		}
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

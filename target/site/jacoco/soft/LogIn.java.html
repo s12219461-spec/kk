@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogIn.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">LogIn.java</span></div><h1>LogIn.java</h1><pre class="source lang-java linenums">package soft;
+
+import service.LogInService;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+public class LogIn extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JTextField email1;
+    private JTextField pass;
+    private JButton login;
+
+    public static void main(String[] args) {
+<span class="nc" id="L23">        EventQueue.invokeLater(() -&gt; {</span>
+            try {
+<span class="nc" id="L25">                LogIn frame = new LogIn();</span>
+<span class="nc" id="L26">                frame.setVisible(true);</span>
+<span class="nc" id="L27">            } catch (Exception e) {</span>
+<span class="nc" id="L28">                e.printStackTrace();</span>
+<span class="nc" id="L29">            }</span>
+<span class="nc" id="L30">        });</span>
+<span class="nc" id="L31">    }</span>
+
+<span class="fc" id="L33">    public LogIn() {</span>
+<span class="fc" id="L34">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L35">        setBounds(100, 100, 558, 351);</span>
+<span class="fc" id="L36">        contentPane = new JPanel();</span>
+<span class="fc" id="L37">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L38">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L39">        setContentPane(contentPane);</span>
+<span class="fc" id="L40">        contentPane.setLayout(null);</span>
+
+<span class="fc" id="L42">        JLabel AdminLabel = new JLabel(&quot;Login&quot;);</span>
+<span class="fc" id="L43">        AdminLabel.setBounds(200, 10, 150, 25);</span>
+<span class="fc" id="L44">        AdminLabel.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L45">        AdminLabel.setForeground(new Color(96, 77, 49));</span>
+<span class="fc" id="L46">        contentPane.add(AdminLabel);</span>
+
+<span class="fc" id="L48">        JLabel lblEmail = new JLabel(&quot;Email:&quot;);</span>
+<span class="fc" id="L49">        lblEmail.setBounds(70, 76, 81, 25);</span>
+<span class="fc" id="L50">        lblEmail.setForeground(new Color(101, 64, 27));</span>
+<span class="fc" id="L51">        lblEmail.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L52">        contentPane.add(lblEmail);</span>
+
+<span class="fc" id="L54">        JLabel lblPassword = new JLabel(&quot;Password:&quot;);</span>
+<span class="fc" id="L55">        lblPassword.setBounds(40, 132, 124, 20);</span>
+<span class="fc" id="L56">        lblPassword.setForeground(new Color(101, 64, 27));</span>
+<span class="fc" id="L57">        lblPassword.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L58">        contentPane.add(lblPassword);</span>
+
+<span class="fc" id="L60">        email1 = new JTextField();</span>
+<span class="fc" id="L61">        email1.setBounds(176, 74, 202, 25);</span>
+<span class="fc" id="L62">        contentPane.add(email1);</span>
+
+<span class="fc" id="L64">        pass = new JTextField();</span>
+<span class="fc" id="L65">        pass.setBounds(176, 133, 202, 25);</span>
+<span class="fc" id="L66">        contentPane.add(pass);</span>
+
+<span class="fc" id="L68">        login = new JButton(&quot;LogIn&quot;);</span>
+<span class="fc" id="L69">        login.setBounds(316, 219, 154, 23);</span>
+<span class="fc" id="L70">        login.setForeground(new Color(96, 77, 49));</span>
+<span class="fc" id="L71">        login.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L72">        login.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L73">        contentPane.add(login);</span>
+
+<span class="fc" id="L75">        login.addActionListener(new ActionListener() {</span>
+            public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L77">                String email = email1.getText();</span>
+<span class="fc" id="L78">                String password = pass.getText();</span>
+
+<span class="fc" id="L80">                LogInService service = createService();</span>
+<span class="fc" id="L81">                String result = service.handleLogin(email, password);</span>
+
+<span class="fc bfc" id="L83" title="All 3 branches covered.">                switch (result) {</span>
+                    case &quot;ADMIN&quot;:
+<span class="fc" id="L85">                        new AdminMain().setVisible(true);</span>
+<span class="fc" id="L86">                        dispose();</span>
+<span class="fc" id="L87">                        break;</span>
+                    case &quot;USER&quot;:
+<span class="fc" id="L89">                        new UserMain().setVisible(true);</span>
+<span class="fc" id="L90">                        dispose();</span>
+<span class="fc" id="L91">                        break;</span>
+                    default:
+<span class="fc" id="L93">                        showMessageDialog(result, &quot;Login&quot;, JOptionPane.WARNING_MESSAGE);</span>
+                        break;
+                }
+<span class="fc" id="L96">            }</span>
+        });
+<span class="fc" id="L98">    }</span>
+
+    //     Protected Methods
+    protected LogInService createService() {
+<span class="nc" id="L102">        return new LogInService();</span>
+    }
+
+    protected void showMessageDialog(Object message, String title, int messageType) {
+<span class="nc" id="L106">        JOptionPane.showMessageDialog(this, message, title, messageType);</span>
+<span class="nc" id="L107">    }</span>
+
+    //     Getters for Testing
+<span class="fc" id="L110">    public JButton getLoginButton() { return login; }</span>
+<span class="fc" id="L111">    public JTextField getEmailField() { return email1; }</span>
+<span class="fc" id="L112">    public JTextField getPassField() { return pass; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibraryFineProcessor.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">LibraryFineProcessor.java</span></div><h1>LibraryFineProcessor.java</h1><pre class="source lang-java linenums">package service;
+
+import io.github.cdimascio.dotenv.Dotenv;
+import modl.*;
+public class LibraryFineProcessor {
+    
+    private final EmailService emailService;
+    
+
+    // Constructor-injected dependencies (perfect for testing!)
+<span class="nc" id="L11">    public LibraryFineProcessor(EmailService emailService) {</span>
+<span class="nc" id="L12">        this.emailService = emailService;</span>
+       
+<span class="nc" id="L14">   }</span>
+
+    public void processFine(String email , Fine u ) {
+    	
+    	 
+<span class="nc" id="L19">        double fine = u.getAmount();</span>
+
+<span class="nc" id="L21">        String message = String.format(</span>
+            &quot;Dear, You returned your book %d days late. Your fine is $%.2f&quot;);
+
+       //  Fixed: Send to the actual user's email (not hardcoded!)
+<span class="nc" id="L25">         emailService.sendEmail(email, &quot;Library Fine Notice&quot;, message);</span>
+<span class="nc" id="L26">    }</span>
+    
+    /*
+     *  
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * */
+    
+}
+
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">BookService.java</span></div><h1>BookService.java</h1><pre class="source lang-java linenums"> package service;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import modl.Book;
+import modl.Loan;
+import dao.*;
+
+/**
+ * Service class to handle book-related operations.
+ * Acts as a layer between the DAO and higher-level application logic.
+ * Provides methods to add books, check availability, and search books.
+ * 
+ * @author Khadeja and Masa
+ * @version 1.0
+ */ 
+public class BookService {
+
+    private BookDAO bookDao;
+    private LoansDAO loansDAO;
+
+    /**
+     * Default constructor initializing BookDAO.
+     *
+     * @throws SQLException if there is a database connection error
+     */
+<span class="nc" id="L28">    public BookService() throws SQLException {</span>
+<span class="nc" id="L29">        bookDao = new BookDAO();</span>
+<span class="nc" id="L30">    }</span>
+    /**
+     * Constructor to inject an existing BookDAO instance.
+     *
+     * @param bookDao the BookDAO instance to be used
+     */
+<span class="fc" id="L36">    public BookService(BookDAO bookDao) {</span>
+<span class="fc" id="L37">        this.bookDao = bookDao;</span>
+<span class="fc" id="L38">    }</span>
+    /**
+     * Constructor to inject both BookDAO and LoansDAO instances.
+     *
+     * @param bookDao the BookDAO instance
+     * @param loansDAO the LoansDAO instance
+     */
+<span class="nc" id="L45">    public BookService(BookDAO bookDao , LoansDAO loansDAO ) {</span>
+<span class="nc" id="L46">        this.bookDao = bookDao;</span>
+<span class="nc" id="L47">    }</span>
+
+    /**
+     * Adds a new book after validating the fields.
+     *
+     * @param book the Book object to add
+     * @return a success message if added, or an error message if validation fails
+     */
+    public String addBook(Book book) {
+<span class="fc bfc" id="L56" title="All 4 branches covered.">        if (book.getTitle() == null || book.getTitle().trim().isEmpty()) {</span>
+<span class="fc" id="L57">            return &quot;Title cannot be empty!&quot;;</span>
+        }
+<span class="fc bfc" id="L59" title="All 4 branches covered.">        if (book.getAuthor() == null || book.getAuthor().trim().isEmpty()) {</span>
+<span class="fc" id="L60">            return &quot;Author name cannot be empty!&quot;;</span>
+        }
+<span class="fc bfc" id="L62" title="All 4 branches covered.">        if (book.getIsbn() == null || book.getIsbn().trim().isEmpty()) {</span>
+<span class="fc" id="L63">            return &quot;ISBN cannot be empty!&quot;;</span>
+        }
+<span class="fc bfc" id="L65" title="All 4 branches covered.">        if (book.getCategory() == null || book.getCategory().trim().isEmpty()) {</span>
+<span class="fc" id="L66">            return &quot;Category cannot be empty!&quot;;</span>
+        }
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (book.getAvailable_copies() &lt; 0) {</span>
+<span class="fc" id="L69">            return &quot;Number of copies cannot be negative!&quot;;</span>
+        }
+
+<span class="fc" id="L72">        boolean success = bookDao.insertBook(book);</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        return success ? &quot;Book added successfully!&quot; : &quot;Error while saving Book to database.&quot;;</span>
+    }
+
+    /**
+     * Checks if a book is available by its ID.
+     *
+     * @param book_id the ID of the book as a String
+     * @return a Loan object if the book is currently loaned, otherwise null
+     */
+    public Loan bookAvalbltyChack(String book_id) {
+<span class="fc bfc" id="L83" title="All 4 branches covered.">        if (book_id == null || book_id.isEmpty()) {</span>
+<span class="fc" id="L84">            return null;</span>
+        }
+
+<span class="fc" id="L87">        int idd = 0;</span>
+        try {
+<span class="fc" id="L89">            idd = Integer.parseInt(book_id);</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            if (idd &lt;= 0) {</span>
+<span class="fc" id="L91">                return null;</span>
+            }
+<span class="fc" id="L93">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L94">            return null;</span>
+<span class="fc" id="L95">        }</span>
+
+        try {
+<span class="nc" id="L98">           LoansDAO loan = new LoansDAO();</span>
+<span class="nc" id="L99">            return loan.findeLoanBybookId(idd);</span>
+        
+<span class="nc" id="L101">        } catch (NumberFormatException ex) {</span>
+<span class="nc" id="L102">            return null;</span>
+        }
+    }
+    /**
+     * Finds books by author name.
+     *
+     * @param author the author name to search for
+     * @return a list of Book objects or null if input is invalid
+     */
+    public List&lt;Book&gt; findbyAuthor(String author) {
+<span class="fc bfc" id="L112" title="All 4 branches covered.">        if (author == null || author.isEmpty()) {</span>
+<span class="fc" id="L113">            return null;</span>
+        }
+
+        try {
+<span class="fc" id="L117">            return bookDao.findbyauthor(author);</span>
+<span class="fc" id="L118">        } catch (Exception e) {</span>
+<span class="fc" id="L119">            e.printStackTrace();</span>
+<span class="fc" id="L120">            return null;</span>
+        }
+    }
+
+    /**
+     * Finds books by ID.
+     *
+     * @param id the book ID as a String
+     * @return a list of Book objects matching the ID or null if invalid
+     */
+    public List&lt;Book&gt; findbyid(String id) {
+<span class="fc bfc" id="L131" title="All 4 branches covered.">        if (id == null || id.isEmpty()) {</span>
+<span class="fc" id="L132">            return null;</span>
+        }
+
+        int idd;
+        try {
+<span class="fc" id="L137">            idd = Integer.parseInt(id);</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">            if (idd &lt;= 0) {</span>
+<span class="fc" id="L139">                return null;</span>
+            }
+<span class="fc" id="L141">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L142">            return null;</span>
+<span class="fc" id="L143">        }</span>
+
+        try {
+<span class="fc" id="L146">            return bookDao.findbyid(idd);</span>
+<span class="fc" id="L147">        } catch (Exception e) {</span>
+<span class="fc" id="L148">            e.printStackTrace();</span>
+<span class="fc" id="L149">            return null;</span>
+        }
+    }
+
+    /**
+     * Finds books by title.
+     *
+     * @param Title the title to search for
+     * @return a list of Book objects matching the title or null if invalid
+     */
+    public List&lt;Book&gt; findbyTitle(String Title) {
+<span class="fc bfc" id="L160" title="All 4 branches covered.">        if (Title == null || Title.isEmpty()) {</span>
+<span class="fc" id="L161">            return null;</span>
+        }
+
+        try {
+<span class="fc" id="L165">            return bookDao.findbytitle(Title);</span>
+<span class="fc" id="L166">        } catch (Exception e) {</span>
+<span class="fc" id="L167">            e.printStackTrace();</span>
+<span class="fc" id="L168">            return null;</span>
+        }
+    }
+    /**
+     * Retrieves all books from the database.
+     *
+     * @return a list of all Book objects
+     */
+    public List&lt;Book&gt; findeAllBooks() {
+<span class="fc" id="L177">        List&lt;Book&gt; b = bookDao.findAllBooks();</span>
+<span class="fc" id="L178">        return b;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

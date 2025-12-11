@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AddUser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">AddUser.java</span></div><h1>AddUser.java</h1><pre class="source lang-java linenums">
+package soft;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.sql.SQLException;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;   // مهم للاختبارات
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.WindowConstants;
+import javax.swing.border.EmptyBorder;
+
+import modl.User;
+import service.UserService;
+
+public class AddUser extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JPanel contentPane;
+    protected JTextField name2;
+    protected JTextField email;
+    protected JTextField phone;
+    protected JTextField addres;
+
+    public static void main(String[] args) {
+<span class="nc" id="L33">        EventQueue.invokeLater(() -&gt; {</span>
+            try {
+<span class="nc" id="L35">                AddUser frame = new AddUser();</span>
+<span class="nc" id="L36">                frame.setVisible(true);</span>
+<span class="nc" id="L37">            } catch (Exception e) {</span>
+<span class="nc" id="L38">                e.printStackTrace();</span>
+<span class="nc" id="L39">            }</span>
+<span class="nc" id="L40">        });</span>
+<span class="nc" id="L41">    }</span>
+
+<span class="fc" id="L43">    public AddUser() {</span>
+<span class="fc" id="L44">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L45">        setBounds(100, 100, 811, 569);</span>
+<span class="fc" id="L46">        contentPane = new JPanel();</span>
+<span class="fc" id="L47">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L48">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L49">        setContentPane(contentPane);</span>
+<span class="fc" id="L50">        contentPane.setLayout(null);</span>
+
+<span class="fc" id="L52">        JLabel lblTitle = new JLabel(&quot;Add User&quot;);</span>
+<span class="fc" id="L53">        lblTitle.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L54">        lblTitle.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L55">        lblTitle.setBounds(76, 25, 123, 14);</span>
+<span class="fc" id="L56">        contentPane.add(lblTitle);</span>
+
+<span class="fc" id="L58">        JLabel lblName = new JLabel(&quot;FullName&quot;);</span>
+<span class="fc" id="L59">        lblName.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L60">        lblName.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L61">        lblName.setBounds(0, 94, 142, 14);</span>
+<span class="fc" id="L62">        contentPane.add(lblName);</span>
+
+<span class="fc" id="L64">        JLabel lblEmail = new JLabel(&quot;Email&quot;);</span>
+<span class="fc" id="L65">        lblEmail.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L66">        lblEmail.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L67">        lblEmail.setBounds(0, 144, 101, 14);</span>
+<span class="fc" id="L68">        contentPane.add(lblEmail);</span>
+
+<span class="fc" id="L70">        JLabel lblPhone = new JLabel(&quot;Phone&quot;);</span>
+<span class="fc" id="L71">        lblPhone.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L72">        lblPhone.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L73">        lblPhone.setBounds(0, 193, 101, 14);</span>
+<span class="fc" id="L74">        contentPane.add(lblPhone);</span>
+
+<span class="fc" id="L76">        JLabel lblAddress = new JLabel(&quot;Address&quot;);</span>
+<span class="fc" id="L77">        lblAddress.setForeground(new Color(202, 128, 53));</span>
+<span class="fc" id="L78">        lblAddress.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L79">        lblAddress.setBounds(0, 240, 101, 14);</span>
+<span class="fc" id="L80">        contentPane.add(lblAddress);</span>
+
+<span class="fc" id="L82">        name2 = new JTextField();</span>
+<span class="fc" id="L83">        name2.setBounds(147, 94, 166, 20);</span>
+<span class="fc" id="L84">        contentPane.add(name2);</span>
+
+<span class="fc" id="L86">        email = new JTextField();</span>
+<span class="fc" id="L87">        email.setBounds(147, 144, 166, 20);</span>
+<span class="fc" id="L88">        contentPane.add(email);</span>
+
+<span class="fc" id="L90">        phone = new JTextField();</span>
+<span class="fc" id="L91">        phone.setBounds(147, 193, 166, 20);</span>
+<span class="fc" id="L92">        contentPane.add(phone);</span>
+
+<span class="fc" id="L94">        addres = new JTextField();</span>
+<span class="fc" id="L95">        addres.setBounds(147, 240, 166, 20);</span>
+<span class="fc" id="L96">        contentPane.add(addres);</span>
+
+<span class="fc" id="L98">        JButton btnAdd = new JButton(&quot;AddUser&quot;);</span>
+<span class="fc" id="L99">        btnAdd.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 18));</span>
+<span class="fc" id="L100">        btnAdd.setForeground(new Color(96, 77, 49));</span>
+<span class="fc" id="L101">        btnAdd.setBounds(393, 345, 172, 23);</span>
+<span class="fc" id="L102">        contentPane.add(btnAdd);</span>
+
+<span class="pc" id="L104">        btnAdd.addActionListener((ActionEvent e) -&gt; handleAddUser());</span>
+<span class="fc" id="L105">    }</span>
+
+    // تستخدم للاختبارات فقط
+    protected void handleAddUserForTest() {
+<span class="fc" id="L109">        handleAddUser();</span>
+<span class="fc" id="L110">    }</span>
+
+    // يمكن استبدالها بالـ mock في الاختبارات
+    protected UserService createUserService() throws SQLException {
+<span class="nc" id="L114">        return new UserService(null);</span>
+    }
+
+   
+    private void handleAddUser() {
+        try {
+            // 
+<span class="fc bfc" id="L121" title="All 4 branches covered.">            if (name2.getText().isEmpty() || email.getText().isEmpty() ||</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">                phone.getText().isEmpty() || addres.getText().isEmpty()) {</span>
+<span class="fc" id="L123">                JOptionPane.showMessageDialog(this, &quot;All fields are required!&quot;);</span>
+<span class="fc" id="L124">                return;</span>
+            }
+
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">            if (!phone.getText().matches(&quot;\\d+&quot;)) {</span>
+<span class="nc" id="L128">                JOptionPane.showMessageDialog(this, &quot;Phone must be numeric!&quot;);</span>
+<span class="nc" id="L129">                return;</span>
+            }
+
+<span class="fc" id="L132">            User user = new User(</span>
+<span class="fc" id="L133">                name2.getText(),</span>
+<span class="fc" id="L134">                email.getText(),</span>
+<span class="fc" id="L135">                phone.getText(),</span>
+<span class="fc" id="L136">                addres.getText(),</span>
+<span class="fc" id="L137">                new java.sql.Date(System.currentTimeMillis())</span>
+            );
+
+<span class="fc" id="L140">            UserService service = createUserService();</span>
+<span class="fc" id="L141">            service.registerUser(user);</span>
+
+<span class="fc" id="L143">            JOptionPane.showMessageDialog(this, &quot;User added successfully!&quot;);</span>
+<span class="fc" id="L144">            name2.setText(&quot;&quot;);</span>
+<span class="fc" id="L145">            email.setText(&quot;&quot;);</span>
+<span class="fc" id="L146">            phone.setText(&quot;&quot;);</span>
+<span class="fc" id="L147">            addres.setText(&quot;&quot;);</span>
+
+<span class="fc" id="L149">        } catch (Exception ex) {</span>
+<span class="fc" id="L150">            ex.printStackTrace();</span>
+<span class="fc" id="L151">            JOptionPane.showMessageDialog(this, &quot;Error adding user!&quot;);</span>
+<span class="fc" id="L152">        }</span>
+<span class="fc" id="L153">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

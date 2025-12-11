@@ -1,0 +1,23 @@
+-------------------------------------------------------------------------------
+Test set: soft.AddCdTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 2.810 s <<< FAILURE! -- in soft.AddCdTest
+soft.AddCdTest.testEmptyFields -- Time elapsed: 1.005 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "msg" is null
+	at soft.AddCd.handleAddCd(AddCd.java:154)
+	at soft.AddCd.handleAddCdForTest(AddCd.java:130)
+	at soft.AddCdTest.testEmptyFields(AddCdTest.java:136)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+soft.AddCdTest.testSQLException -- Time elapsed: 0.032 s <<< ERROR!
+org.mockito.exceptions.base.MockitoException: 
+
+Checked exception is invalid for this method!
+Invalid: java.sql.SQLException: DB error
+	at soft.AddCdTest.testSQLException(AddCdTest.java:92)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+

@@ -1,0 +1,15 @@
+@startuml
+class Person {
+  - name: String
+  - age: int
+  + getName(): String
+  + getAge(): int
+}
+
+class Student {
+  - studentId: int
+  + getStudentId(): int
+}
+
+Person <|-- Student
+@enduml

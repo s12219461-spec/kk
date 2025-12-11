@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">UserDAO.java</span></div><h1>UserDAO.java</h1><pre class="source lang-java linenums">package dao;
+
+import java.sql.*;
+import modl.User;
+
+/**
+ * UserDAO handles all database operations related to library users.
+ * Provides methods to add new users and find users by ID and email.
+ * 
+ * @author khadeja and masa
+ * @version 1.0
+ * @since 2025
+ */
+<span class="fc" id="L14">public class UserDAO extends BaseDAO {</span>
+
+	 /**
+     * Adds a new user to the database.
+     *
+     * @param user the User object containing user details
+     * @return true if the insertion was successful, false otherwise
+     * @throws SQLException if a database access error occurs
+     */
+	public boolean addUser(User user) throws SQLException {
+<span class="fc" id="L24">		String sql = &quot;INSERT INTO public.users (full_name, email, phone, address, membership_date) VALUES (?, ?, ?, ?, ?)&quot;;</span>
+<span class="fc" id="L25">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L27">			ps.setString(1, user.getFull_name());</span>
+<span class="fc" id="L28">			ps.setString(2, user.getEmail());</span>
+<span class="fc" id="L29">			ps.setString(3, user.getPhone());</span>
+<span class="fc" id="L30">			ps.setString(4, user.getAddress());</span>
+<span class="fc" id="L31">			ps.setDate(5, new java.sql.Date(user.getMembership_date().getTime()));</span>
+
+<span class="fc" id="L33">			ps.executeUpdate();</span>
+<span class="fc" id="L34">			return true;</span>
+
+<span class="fc" id="L36">		} catch (SQLException e) {</span>
+<span class="fc" id="L37">			e.printStackTrace();</span>
+<span class="fc" id="L38">			return false;</span>
+			
+		} 
+	}
+
+	/**
+     * Finds a user by their ID and email.
+     *
+     * @param id the user ID
+     * @param email the user's email
+     * @return the User object if found, null otherwise
+     */
+	public User findByIdAndEmail(int id, String email) {
+<span class="fc" id="L51">		String sql = &quot;SELECT * FROM public.users WHERE user_id = ? AND email = ?&quot;;</span>
+<span class="fc" id="L52">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L54">			ps.setInt(1, id);</span>
+<span class="fc" id="L55">			ps.setString(2, email.trim().toLowerCase());</span>
+<span class="fc" id="L56">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="fc bfc" id="L58" title="All 2 branches covered.">			if (rs.next()) {</span>
+<span class="fc" id="L59">				User user = new User(rs.getString(&quot;full_name&quot;), rs.getString(&quot;email&quot;), rs.getString(&quot;phone&quot;),</span>
+<span class="fc" id="L60">						rs.getString(&quot;address&quot;), rs.getDate(&quot;membership_date&quot;));</span>
+<span class="fc" id="L61">				user.setUser_id(rs.getInt(&quot;user_id&quot;)); // ضبط الـ ID بعد جلب البيانات</span>
+<span class="fc" id="L62">				return user;</span>
+			}
+
+<span class="pc bpc" id="L65" title="2 of 4 branches missed.">		} catch (SQLException e) {</span>
+<span class="fc" id="L66">			e.printStackTrace();</span>
+<span class="fc" id="L67">		}</span>
+<span class="fc" id="L68">		return null;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

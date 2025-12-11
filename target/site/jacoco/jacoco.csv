@@ -1,0 +1,57 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+soft3,dao,UserDAO,0,120,2,4,0,27,2,4,0,3
+soft3,dao,BookDAO,247,103,19,3,70,21,15,3,4,3
+soft3,dao,AdminDAO,9,250,5,9,0,75,5,9,0,7
+soft3,dao,DbConnection,6,31,2,4,3,9,2,4,0,3
+soft3,dao,FineDAO,0,260,5,19,0,61,5,13,0,6
+soft3,dao,CdDAO,11,95,3,3,6,20,3,3,0,3
+soft3,dao,LoansDAO,0,323,5,23,0,79,5,16,0,7
+soft3,dao,BaseDAO,3,23,1,7,2,10,1,6,0,3
+soft3,service,FindeById,16,0,0,0,6,0,2,0,2,0
+soft3,service,LogInService,0,67,0,16,0,23,0,10,0,2
+soft3,service,FindeByAuthor,18,0,0,0,6,0,2,0,2,0
+soft3,service,FindeBooks,0,20,0,2,0,6,0,4,0,3
+soft3,service,UnRegUserService,0,23,0,0,0,8,0,4,0,4
+soft3,service,FindeByTitle,16,0,0,0,6,0,2,0,2,0
+soft3,service,BorowService,3,113,2,8,2,35,2,8,0,5
+soft3,service,BookService,25,150,0,40,10,50,2,27,2,7
+soft3,service,EmailService,112,0,0,0,33,0,4,0,4,0
+soft3,service,PayFineService,0,14,0,0,0,5,0,2,0,2
+soft3,service,LibraryFineProcessor,22,0,0,0,7,0,2,0,2,0
+soft3,service,UserService,0,12,0,0,0,5,0,2,0,2
+soft3,service,FineService,0,161,1,27,0,47,1,18,0,5
+soft3,service,AdminService,0,20,0,0,0,7,0,3,0,3
+soft3,service,CdService,8,52,3,13,3,13,4,7,1,2
+soft3,service,LoanService,10,49,2,6,3,11,3,5,1,3
+soft3,service,EmailService.new Authenticator() {...},16,0,0,0,2,0,2,0,2,0
+soft3,modl,User,0,158,0,0,0,46,0,15,0,15
+soft3,modl,Cd,0,65,0,0,0,26,0,11,0,11
+soft3,modl,Fine,0,140,0,0,0,39,0,13,0,13
+soft3,modl,Loan,0,136,0,0,0,47,0,16,0,16
+soft3,modl,Admin,0,70,0,0,0,29,0,11,0,11
+soft3,modl,Book,0,119,0,0,0,38,0,14,0,14
+soft3,soft,AdminAddBook,25,470,1,5,11,91,3,7,2,5
+soft3,soft,LogIn,25,238,0,0,11,40,4,4,4,4
+soft3,soft,UserSearch.SwingActionByAuthor,24,10,0,0,6,3,1,1,1,1
+soft3,soft,UserMain.SwingAction_1,0,18,0,0,0,6,0,2,0,2
+soft3,soft,AddCd.new ActionListener() {...},4,6,0,0,2,1,1,1,1,1
+soft3,soft,UserFines.SwingAction,14,14,0,0,5,4,1,1,1,1
+soft3,soft,UserMain.SwingAction_2,0,18,0,0,0,6,0,2,0,2
+soft3,soft,UserSearch.SwingActionShowAll,16,10,0,0,7,3,1,1,1,1
+soft3,soft,UserSearch,124,384,6,0,21,67,5,9,2,9
+soft3,soft,AddCd,25,397,1,3,11,78,3,6,2,5
+soft3,soft,UserFines,123,365,4,2,21,62,6,2,3,2
+soft3,soft,UserFines.SwingAction_1,5,35,0,0,2,8,0,2,0,2
+soft3,soft,UserSearch.SwingActionById,24,10,0,0,6,3,1,1,1,1
+soft3,soft,UserFines.SwingAction_2,0,33,0,0,0,9,0,2,0,2
+soft3,soft,AdminAddBook.new ActionListener() {...},0,10,0,0,0,3,0,2,0,2
+soft3,soft,UserMain.SwingAction,0,18,0,0,0,6,0,2,0,2
+soft3,soft,UserMain,27,264,0,0,11,53,5,4,5,4
+soft3,soft,UserSearch.SwingActionBack,14,14,0,0,5,4,1,1,1,1
+soft3,soft,AddUser,27,398,1,9,11,77,5,7,4,3
+soft3,soft,AdminUnReguser,37,306,1,15,13,59,8,11,7,4
+soft3,soft,Main,3,17,0,0,1,6,1,1,1,1
+soft3,soft,UserSearch.SwingActionByTitle,24,10,0,0,6,3,1,1,1,1
+soft3,soft,AdminMain,15,289,0,0,8,57,2,8,2,8
+soft3,soft,LogIn.new ActionListener() {...},0,58,0,3,0,14,0,4,0,2
+soft3,soft,UserBorow,36,243,2,0,15,42,7,2,6,2

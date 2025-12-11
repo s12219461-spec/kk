@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FineService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">service</a> &gt; <span class="el_source">FineService.java</span></div><h1>FineService.java</h1><pre class="source lang-java linenums">package service;
+
+import dao.FineDAO;
+import dao.LoansDAO;
+import modl.Fine;
+import modl.Loan;
+
+import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author khadeja and masa
+ * 
+ * 
+ * Service class to handle all fine-related operations in the library system.
+ * This includes adding fines, finding fines for users, and paying fines.
+ */
+public class FineService {
+
+    private final FineDAO fineDAO;
+    private final LoanService loanService;
+    private final LoansDAO loansDAO;
+
+    /**
+     * Default constructor initializing DAO and service instances.
+     */
+<span class="fc" id="L28">    public FineService() {</span>
+<span class="fc" id="L29">        this.fineDAO = new FineDAO();</span>
+<span class="fc" id="L30">        this.loanService = new LoanService();</span>
+<span class="fc" id="L31">        this.loansDAO = new LoansDAO();</span>
+<span class="fc" id="L32">    }</span>
+    
+    /**
+     * Constructor with dependency injection.
+     * 
+     * @param fineDAO DAO for fine operations
+     * @param loanService Service for loan operations
+     * @param loansDAO DAO for loan operations
+     */
+<span class="fc" id="L41">    public FineService(FineDAO fineDAO, LoanService loanService, LoansDAO loansDAO) {</span>
+<span class="fc" id="L42">        this.fineDAO = fineDAO;</span>
+<span class="fc" id="L43">        this.loanService = loanService;</span>
+<span class="fc" id="L44">        this.loansDAO = loansDAO;</span>
+<span class="fc" id="L45">    }</span>
+    
+ 
+    /**
+     * Adds a fine to the system for a specific loan.
+     * 
+     * @param fine Fine object containing loan ID and fine details
+     * @return Success or error message
+     */
+    public String addbookFine(Fine fine) {
+
+<span class="pc bpc" id="L56" title="1 of 4 branches missed.">        if (fine.getLoanId() == null || fine.getLoanId() == 0) {</span>
+<span class="fc" id="L57">        	return &quot;Loan ID cannot be empty!&quot;;</span>
+        }
+
+<span class="fc" id="L60">        fineDAO.insertFine(fine);</span>
+<span class="fc" id="L61">        return null;</span>
+    }
+
+    /**
+     * Finds all fines for a given user ID.
+     * 
+     * @param userid The ID of the user
+     * @return List of Fine objects; returns empty list if none found or invalid input
+     */
+    public List&lt;Fine&gt; findeAlluserfines(String userid) {
+<span class="fc" id="L71">        List&lt;Fine&gt; fines = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L73" title="All 4 branches covered.">        if (userid == null || userid.isEmpty()) {</span>
+<span class="fc" id="L74">            JOptionPane.showMessageDialog(null, &quot;Please enter a user ID.&quot;);</span>
+<span class="fc" id="L75">            return null;</span>
+        }
+
+        int idd;
+        try {
+<span class="fc" id="L80">            idd = Integer.parseInt(userid);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">            if (idd &lt;= 0) {</span>
+<span class="fc" id="L82">                JOptionPane.showMessageDialog(null, &quot;ID must be a positive number.&quot;);</span>
+<span class="fc" id="L83">                return null;</span>
+            }
+<span class="fc" id="L85">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L86">            JOptionPane.showMessageDialog(null, &quot;ID must be a number.&quot;);</span>
+<span class="fc" id="L87">            return null;</span>
+<span class="fc" id="L88">        }</span>
+
+<span class="fc" id="L90">        List&lt;Loan&gt; loans = loanService.findeAllUserLoans(idd);</span>
+
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        for (Loan loan : loans) {</span>
+<span class="fc" id="L93">            Fine fine = fineDAO.findeuserFines(loan.getLoanId());</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">            if (fine != null) {</span>
+<span class="fc" id="L95">                fines.add(fine);</span>
+            }
+<span class="fc" id="L97">        }</span>
+
+<span class="fc" id="L99">        return fines;</span>
+    }
+
+    /**
+     * Pays a fine for a user and returns the book if the fine is active.
+     * 
+     * @param userid The ID of the user
+     * @param fineid The ID of the fine
+     * @return Message indicating success, failure, or if loan hasn't expired
+     */
+    public String payFine(String userid, String fineid) {
+
+<span class="fc bfc" id="L111" title="All 4 branches covered.">        if (userid == null || userid.isEmpty()) return null;</span>
+<span class="fc bfc" id="L112" title="All 4 branches covered.">        if (fineid == null || fineid.isEmpty()) return null;</span>
+
+        int uidd, fidd;
+        try {
+<span class="fc" id="L116">            uidd = Integer.parseInt(userid);</span>
+<span class="fc" id="L117">            fidd = Integer.parseInt(fineid);</span>
+<span class="fc bfc" id="L118" title="All 4 branches covered.">            if (uidd &lt;= 0 || fidd &lt;= 0) return null;</span>
+<span class="fc" id="L119">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L120">            return null;</span>
+<span class="fc" id="L121">        }</span>
+
+<span class="fc" id="L123">        Fine fine = fineDAO.findeFineByFineId(fidd);</span>
+
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        if (fine.getstatus()) {</span>
+<span class="fc" id="L126">            fineDAO.deletefine(fidd);</span>
+<span class="fc" id="L127">            loansDAO.deleteloan(fine.getLoanId());</span>
+<span class="fc" id="L128">            return &quot;fine is payed and book is returned &quot;;</span>
+        } else {
+<span class="fc" id="L130">            return &quot;your loan hasnt expierd yet&quot;;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

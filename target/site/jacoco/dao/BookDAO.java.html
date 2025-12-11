@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">BookDAO.java</span></div><h1>BookDAO.java</h1><pre class="source lang-java linenums">
+package dao;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import modl.Book;
+/**
+ * Data Access Object (DAO) class for handling database operations related to Books.
+ * Provides methods to find, insert, and retrieve Book objects from the database.
+ * 
+ * @author Khadeja and masa
+ * @version 1.0
+ * @since 2025
+ */ 
+<span class="fc" id="L17">public class BookDAO extends BaseDAO {</span>
+
+
+	 private static final String COL_AUTHOR = &quot;author&quot;;
+	 /**
+     * Retrieves all books from the database.
+     * 
+     * @return a list of all Book objects
+     */
+	public List&lt;Book&gt; findAllBooks() {
+
+<span class="nc" id="L28">		List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L30">		 String sql = &quot;SELECT book_id, title, &quot;+COL_AUTHOR+&quot;, isbn, category, available_copies &quot; +</span>
+                 &quot;FROM public.books&quot;;
+<span class="nc" id="L32">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+ 
+<span class="nc" id="L34">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="nc bnc" id="L36" title="All 2 branches missed.">			while (rs.next()) {</span>
+<span class="nc" id="L37">				Book book = new Book(</span>
+<span class="nc" id="L38">				rs.getString(&quot;title&quot;), rs.getString(COL_AUTHOR), rs.getString(&quot;isbn&quot;),</span>
+<span class="nc" id="L39">				rs.getString(&quot;category&quot;), rs.getInt(&quot;available_copies&quot;));</span>
+<span class="nc" id="L40">				book.setBook_id(rs.getInt(&quot;book_id&quot;));</span>
+<span class="nc bnc" id="L41" title="All 2 branches missed.">				if (book != null) {</span>
+<span class="nc" id="L42">					books.add(book);</span>
+				}
+<span class="nc" id="L44">			}</span>
+<span class="nc" id="L45">		} catch (SQLException e) {</span>
+<span class="nc" id="L46">			e.printStackTrace();</span>
+<span class="nc" id="L47">		}</span>
+<span class="nc" id="L48">		return books;</span>
+	}
+	/**
+     * Finds books by a specific author.
+     * 
+     * @param author the author name to search for
+     * @return a list of Book objects written by the specified author
+     */
+
+	public List&lt;Book&gt; findbyauthor(String author) {
+<span class="nc" id="L58">		List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L60">		String sql = &quot;SELECT * FROM public.books WHERE author = ?&quot;;</span>
+<span class="nc" id="L61">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="nc" id="L63">			ps.setString(1, author);</span>
+<span class="nc" id="L64">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="nc bnc" id="L66" title="All 2 branches missed.">			while (rs.next()) {</span>
+<span class="nc" id="L67">				Book book = new Book(rs.getString(&quot;title&quot;), rs.getString(&quot;author&quot;), rs.getString(&quot;isbn&quot;),</span>
+<span class="nc" id="L68">						rs.getString(&quot;category&quot;), rs.getInt(&quot;available_copies&quot;));</span>
+<span class="nc" id="L69">				book.setBook_id(rs.getInt(&quot;book_id&quot;));</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">				if (book != null) {</span>
+<span class="nc" id="L71">					books.add(book);</span>
+				}
+<span class="nc" id="L73">			}</span>
+<span class="nc" id="L74">		} catch (SQLException e) {</span>
+<span class="nc" id="L75">			e.printStackTrace();</span>
+<span class="nc" id="L76">		}</span>
+<span class="nc" id="L77">		return books;</span>
+	}
+	/**
+     * Finds books by their ID.
+     * 
+     * @param id the unique ID of the book
+     * @return a list containing the Book object with the specified ID, or empty list if not found
+     */
+	public List&lt;Book&gt; findbyid(int id) {
+<span class="nc" id="L86">		List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L88">		String sql = &quot;SELECT * FROM public.books WHERE book_id = ?&quot;;</span>
+<span class="nc" id="L89">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="nc" id="L91">			ps.setInt(1, id);</span>
+<span class="nc" id="L92">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="nc bnc" id="L94" title="All 2 branches missed.">			while (rs.next()) {</span>
+<span class="nc" id="L95">				Book book = new Book(rs.getString(&quot;title&quot;), rs.getString(&quot;author&quot;), rs.getString(&quot;isbn&quot;),</span>
+<span class="nc" id="L96">						rs.getString(&quot;category&quot;), rs.getInt(&quot;available_copies&quot;));</span>
+<span class="nc" id="L97">				book.setBook_id(rs.getInt(&quot;book_id&quot;));</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">				if (book != null) {</span>
+<span class="nc" id="L99">					books.add(book);</span>
+				}
+<span class="nc" id="L101">			}</span>
+<span class="nc" id="L102">		} catch (SQLException e) {</span>
+<span class="nc" id="L103">			e.printStackTrace();</span>
+<span class="nc" id="L104">		}</span>
+<span class="nc" id="L105">		return books;</span>
+	}
+
+	/**
+     * Finds books by their title.
+     * 
+     * @param title the title of the book to search for
+     * @return a list of Book objects with the specified title
+     */
+	public List&lt;Book&gt; findbytitle(String title) {
+<span class="nc" id="L115">		List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L116">		String sql = &quot;SELECT * FROM public.books WHERE title = ?&quot;;</span>
+<span class="nc" id="L117">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="nc" id="L119">			ps.setString(1, title);</span>
+<span class="nc" id="L120">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="nc bnc" id="L122" title="All 2 branches missed.">			while (rs.next()) {</span>
+<span class="nc" id="L123">				Book book = new Book(rs.getString(&quot;title&quot;), rs.getString(&quot;author&quot;), rs.getString(&quot;isbn&quot;),</span>
+<span class="nc" id="L124">						rs.getString(&quot;category&quot;), rs.getInt(&quot;available_copies&quot;));</span>
+<span class="nc" id="L125">				book.setBook_id(rs.getInt(&quot;book_id&quot;));</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">				if (book != null) {</span>
+<span class="nc" id="L127">					books.add(book);</span>
+				}
+<span class="nc" id="L129">			}</span>
+<span class="nc" id="L130">		} catch (SQLException e) {</span>
+<span class="nc" id="L131">			e.printStackTrace();</span>
+<span class="nc" id="L132">		}</span>
+<span class="nc" id="L133">		return books;</span>
+	}
+
+	/**
+     * Finds a book by both title and ID.
+     * 
+     * @param title the title of the book
+     * @param id    the ID of the book
+     * @return the Book object matching the title and ID, or null if not found
+     */
+	public Book findByTitleAndId(String title, int id) {
+<span class="fc" id="L144">		String sql = &quot;SELECT * FROM public.books WHERE title = ? AND book_id = ?&quot;;</span>
+<span class="fc" id="L145">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L147">			ps.setString(1, title);</span>
+<span class="fc" id="L148">			ps.setInt(2, id);</span>
+<span class="fc" id="L149">			ResultSet rs = ps.executeQuery();</span>
+
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">			if (rs.next()) {</span>
+<span class="fc" id="L152">				Book book = new Book(rs.getString(&quot;title&quot;), rs.getString(&quot;author&quot;), rs.getString(&quot;isbn&quot;),</span>
+<span class="fc" id="L153">						rs.getString(&quot;category&quot;), rs.getInt(&quot;available_copies&quot;));</span>
+<span class="fc" id="L154">				book.setBook_id(rs.getInt(&quot;book_id&quot;)); // نفس اسم setter في الكلاس</span>
+<span class="fc" id="L155">				return book;</span>
+			}
+<span class="pc bpc" id="L157" title="2 of 4 branches missed.">		} catch (SQLException e) {</span>
+<span class="nc" id="L158">			e.printStackTrace();</span>
+<span class="nc" id="L159">		}</span>
+<span class="nc" id="L160">		return null;</span>
+	}
+
+	/**
+     * Inserts a new book into the database.
+     * 
+     * @param book the Book object to be inserted
+     * @return true if insertion was successful, false otherwise
+     */
+	public boolean insertBook(Book book) {
+<span class="fc" id="L170">		String sql = &quot;INSERT INTO public.books (title, author, isbn, category, available_copies) VALUES (?, ?, ?, ?, ?)&quot;;</span>
+<span class="fc" id="L171">		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L173">			ps.setString(1, book.getTitle());</span>
+<span class="fc" id="L174">			ps.setString(2, book.getAuthor());</span>
+<span class="fc" id="L175">			ps.setString(3, book.getIsbn());</span>
+<span class="fc" id="L176">			ps.setString(4, book.getCategory());</span>
+<span class="fc" id="L177">			ps.setInt(5, book.getAvailable_copies()); // استخدم الاسم الحالي في الكلاس</span>
+<span class="fc" id="L178">			ps.executeUpdate();</span>
+<span class="fc" id="L179">			return true;</span>
+
+<span class="nc" id="L181">		} catch (SQLException e) {</span>
+<span class="nc" id="L182">			e.printStackTrace();</span>
+<span class="nc" id="L183">			return false;</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

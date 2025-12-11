@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserMain.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">UserMain.java</span></div><h1>UserMain.java</h1><pre class="source lang-java linenums">package soft;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+
+import javax.swing.*;
+
+import javax.swing.border.EmptyBorder;
+
+public class UserMain extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JPanel contentPane;
+    protected JButton btnSearch;
+    protected JButton btnBorrow;
+    protected JButton btnFines;
+
+    protected class SwingAction extends AbstractAction {
+<span class="fc" id="L22">        public SwingAction() {</span>
+<span class="fc" id="L23">            putValue(NAME, &quot;Search&quot;);</span>
+<span class="fc" id="L24">            putValue(SHORT_DESCRIPTION, &quot;Search for books&quot;);</span>
+<span class="fc" id="L25">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L29">            openUserSearch();</span>
+<span class="fc" id="L30">        }</span>
+    }
+
+    protected class SwingAction_1 extends AbstractAction {
+<span class="fc" id="L34">        public SwingAction_1() {</span>
+<span class="fc" id="L35">            putValue(NAME, &quot;borrow &quot;);</span>
+<span class="fc" id="L36">            putValue(SHORT_DESCRIPTION, &quot;borrow&quot;);</span>
+<span class="fc" id="L37">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L41">            openUserBorrow();</span>
+<span class="fc" id="L42">        }</span>
+    }
+
+    protected class SwingAction_2 extends AbstractAction {
+<span class="fc" id="L46">        public SwingAction_2() {</span>
+<span class="fc" id="L47">            putValue(NAME, &quot;fines&quot;);</span>
+<span class="fc" id="L48">            putValue(SHORT_DESCRIPTION, &quot;fines&quot;);</span>
+<span class="fc" id="L49">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="fc" id="L53">            openUserFines();</span>
+<span class="fc" id="L54">        }</span>
+    }
+
+<span class="fc" id="L57">    protected final Action action = new SwingAction();</span>
+<span class="fc" id="L58">    protected final Action action_1 = new SwingAction_1();</span>
+<span class="fc" id="L59">    protected final Action action_2 = new SwingAction_2();</span>
+
+    public static void main(String[] args) {
+<span class="nc" id="L62">        EventQueue.invokeLater(() -&gt; {</span>
+            try {
+<span class="nc" id="L64">                UserMain frame = new UserMain();</span>
+<span class="nc" id="L65">                frame.setVisible(true);</span>
+<span class="nc" id="L66">            } catch (Exception e) {</span>
+<span class="nc" id="L67">                e.printStackTrace();</span>
+<span class="nc" id="L68">            }</span>
+<span class="nc" id="L69">        });</span>
+<span class="nc" id="L70">    }</span>
+
+<span class="fc" id="L72">    public UserMain() {</span>
+<span class="fc" id="L73">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L74">        setBounds(100, 100, 811, 569);</span>
+<span class="fc" id="L75">        contentPane = new JPanel();</span>
+<span class="fc" id="L76">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L77">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L78">        setContentPane(contentPane);</span>
+<span class="fc" id="L79">        contentPane.setLayout(null);</span>
+
+<span class="fc" id="L81">        JPanel panel = new JPanel();</span>
+<span class="fc" id="L82">        panel.setBackground(new Color(119, 136, 153));</span>
+<span class="fc" id="L83">        panel.setBounds(0, 0, 797, 73);</span>
+<span class="fc" id="L84">        contentPane.add(panel);</span>
+<span class="fc" id="L85">        panel.setLayout(null);</span>
+
+<span class="fc" id="L87">        btnSearch = new JButton(&quot;search new books &quot;);</span>
+<span class="fc" id="L88">        btnSearch.setAction(action);</span>
+<span class="fc" id="L89">        btnSearch.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 15));</span>
+<span class="fc" id="L90">        btnSearch.setForeground(new Color(0, 0, 0));</span>
+<span class="fc" id="L91">        btnSearch.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L92">        btnSearch.setBounds(36, 10, 209, 37);</span>
+<span class="fc" id="L93">        panel.add(btnSearch);</span>
+
+<span class="fc" id="L95">        btnBorrow = new JButton(&quot;borrow&quot;);</span>
+<span class="fc" id="L96">        btnBorrow.setAction(action_1);</span>
+<span class="fc" id="L97">        btnBorrow.setForeground(Color.BLACK);</span>
+<span class="fc" id="L98">        btnBorrow.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 15));</span>
+<span class="fc" id="L99">        btnBorrow.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L100">        btnBorrow.setBounds(302, 10, 197, 37);</span>
+<span class="fc" id="L101">        panel.add(btnBorrow);</span>
+
+<span class="fc" id="L103">        btnFines = new JButton(&quot;fines&quot;);</span>
+<span class="fc" id="L104">        btnFines.setAction(action_2);</span>
+<span class="fc" id="L105">        btnFines.setForeground(Color.BLACK);</span>
+<span class="fc" id="L106">        btnFines.setFont(new Font(&quot;Snap ITC&quot;, Font.BOLD | Font.ITALIC, 15));</span>
+<span class="fc" id="L107">        btnFines.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L108">        btnFines.setBounds(544, 10, 197, 37);</span>
+<span class="fc" id="L109">        panel.add(btnFines);</span>
+<span class="fc" id="L110">    }</span>
+
+    // Protected methods لتسهيل الاختبارات
+    protected void openUserSearch() {
+<span class="fc" id="L114">        UserSearch searchFrame = createUserSearch();</span>
+<span class="fc" id="L115">        searchFrame.setVisible(true);</span>
+<span class="fc" id="L116">        searchFrame.setLocationRelativeTo(null);</span>
+<span class="fc" id="L117">        dispose();</span>
+<span class="fc" id="L118">    }</span>
+
+    protected void openUserBorrow() {
+<span class="fc" id="L121">        UserBorow borrowFrame = createUserBorow();</span>
+<span class="fc" id="L122">        borrowFrame.setVisible(true);</span>
+<span class="fc" id="L123">        borrowFrame.setLocationRelativeTo(null);</span>
+<span class="fc" id="L124">        dispose();</span>
+<span class="fc" id="L125">    }</span>
+
+    protected void openUserFines() {
+<span class="fc" id="L128">        UserFines finesFrame = createUserFines();</span>
+<span class="fc" id="L129">        finesFrame.setVisible(true);</span>
+<span class="fc" id="L130">        finesFrame.setLocationRelativeTo(null);</span>
+<span class="fc" id="L131">        dispose();</span>
+<span class="fc" id="L132">    }</span>
+
+    // يمكن إعادة تعريفها للاختبارات
+<span class="nc" id="L135">    protected UserSearch createUserSearch() { return new UserSearch(); }</span>
+<span class="nc" id="L136">    protected UserBorow createUserBorow() { return new UserBorow(); }</span>
+<span class="nc" id="L137">    protected UserFines createUserFines() { return new UserFines(); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

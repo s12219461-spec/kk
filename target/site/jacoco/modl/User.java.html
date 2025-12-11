@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>User.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">modl</a> &gt; <span class="el_source">User.java</span></div><h1>User.java</h1><pre class="source lang-java linenums">package modl;
+
+import java.sql.Date;
+
+/**
+ * Represents a User in the library management system.
+ * Contains information about the user's personal details and membership date.
+ * Provides constructors, getters, and setters for all fields.
+ * 
+ * @author Khadeja and Masa
+ * @version 1.0
+ * @since 2025
+ */
+
+public class User {
+
+<span class="fc" id="L17">	int user_id = 0;</span>
+<span class="fc" id="L18">	String full_name = &quot;null&quot;;</span>
+<span class="fc" id="L19">	String email = &quot;null&quot;;</span>
+<span class="fc" id="L20">	String phone = &quot;null&quot;;</span>
+<span class="fc" id="L21">	String address = &quot;null&quot;; </span>
+<span class="fc" id="L22">	Date membership_date = null;</span>
+
+	/**
+     * Constructs a User with all fields specified.
+     *
+     * @param user_id the unique user ID
+     * @param full_name the full name of the user
+     * @param email the email address of the user
+     * @param phone the phone number of the user
+     * @param address the physical address of the user
+     * @param membership_date the membership start date
+     */
+<span class="fc" id="L34">	public User(int user_id, String full_name, String email, String phone, String address, Date membership_date) {</span>
+<span class="fc" id="L35">		this.user_id = user_id;</span>
+<span class="fc" id="L36">		this.full_name = full_name;</span>
+<span class="fc" id="L37">		this.email = email;</span>
+<span class="fc" id="L38">		this.phone = phone;</span>
+<span class="fc" id="L39">		this.address = address;</span>
+<span class="fc" id="L40">		this.membership_date = membership_date;</span>
+<span class="fc" id="L41">	}</span>
+	 /**
+     * Default constructor initializing fields with default values.
+     */
+<span class="fc" id="L45">	public User() {</span>
+<span class="fc" id="L46">		this.full_name = full_name;</span>
+<span class="fc" id="L47">		this.email = email;</span>
+<span class="fc" id="L48">		this.phone = phone;</span>
+<span class="fc" id="L49">		this.address = address;</span>
+<span class="fc" id="L50">		this.membership_date = membership_date;</span>
+<span class="fc" id="L51">	}</span>
+
+	/**
+     * Constructs a User without specifying user_id.
+     *
+     * @param full_name the full name of the user
+     * @param email the email address of the user
+     * @param phone the phone number of the user
+     * @param address the physical address of the user
+     * @param membership_date the membership start date
+     */
+<span class="fc" id="L62">	public User(String full_name, String email, String phone, String address, Date membership_date) {</span>
+
+<span class="fc" id="L64">		this.full_name = full_name;</span>
+<span class="fc" id="L65">		this.email = email;</span>
+<span class="fc" id="L66">		this.phone = phone;</span>
+<span class="fc" id="L67">		this.address = address;</span>
+<span class="fc" id="L68">		this.membership_date = membership_date;</span>
+<span class="fc" id="L69">	}</span>
+
+	/** @return the user's address */
+    public String getAddress() {
+<span class="fc" id="L73">        return address;</span>
+    }
+
+    /** @return the user's email */
+    public String getEmail() {
+<span class="fc" id="L78">        return email;</span>
+    }
+
+    /** @return the user's full name */
+    public String getFull_name() {
+<span class="fc" id="L83">        return full_name;</span>
+    }
+
+    /** @return the user's membership date */
+    public Date getMembership_date() {
+<span class="fc" id="L88">        return membership_date;</span>
+    }
+
+    /** @return the user's phone number */
+    public String getPhone() {
+<span class="fc" id="L93">        return phone;</span>
+    }
+
+    /** @return the user's ID */
+    public int getUser_id() {
+<span class="fc" id="L98">        return user_id;</span>
+    }
+
+    /** @param address sets the user's address */
+    public void setAddress(String address) {
+<span class="fc" id="L103">        this.address = address;</span>
+<span class="fc" id="L104">    }</span>
+
+    /** @param email sets the user's email */
+    public void setEmail(String email) {
+<span class="fc" id="L108">        this.email = email;</span>
+<span class="fc" id="L109">    }</span>
+
+    /** @param full_name sets the user's full name */
+    public void setFull_name(String full_name) {
+<span class="fc" id="L113">        this.full_name = full_name;</span>
+<span class="fc" id="L114">    }</span>
+
+    /** @param membership_date sets the user's membership date */
+    public void setMembership_date(Date membership_date) {
+<span class="fc" id="L118">        this.membership_date = membership_date;</span>
+<span class="fc" id="L119">    }</span>
+
+    /** @param phone sets the user's phone number */
+    public void setPhone(String phone) {
+<span class="fc" id="L123">        this.phone = phone;</span>
+<span class="fc" id="L124">    }</span>
+
+    /** @param user_id sets the user's ID */
+    public void setUser_id(int user_id) {
+<span class="fc" id="L128">        this.user_id = user_id;</span>
+<span class="fc" id="L129">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

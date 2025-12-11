@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Loan.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">modl</a> &gt; <span class="el_source">Loan.java</span></div><h1>Loan.java</h1><pre class="source lang-java linenums">package modl;
+
+import java.time.LocalDate;
+
+/**
+ * Represents a Loan in the library management system.
+ * Contains information about the loaned book or CD, the user, loan date, and due date.
+ * Provides constructors, getters, and setters for all fields.
+ * 
+ * @author Khadeja and Masa
+ * @version 1.0
+ * @since 2025
+ */
+public class Loan {
+
+	private static final long serialVersionUID = 1L;
+
+	private int loanId;
+	private int userId;
+	private int bookId;
+	private int cdId;
+	private LocalDate loanDate;
+	private LocalDate dueDate;
+
+	
+	
+	
+	 /**
+     * Constructs a Loan using string inputs for user and book IDs.
+     *
+     * @param userid the user ID as a string
+     * @param bookid the book ID as a string
+     */
+<span class="fc" id="L34">	public Loan(int userid, int bookid) {</span>
+<span class="fc" id="L35">		this.userId = userid;</span>
+<span class="fc" id="L36">		this.bookId = bookid;</span>
+<span class="fc" id="L37">		this.loanDate = LocalDate.now();</span>
+<span class="fc" id="L38">		this.dueDate = loanDate.plusDays(28);</span>
+
+<span class="fc" id="L40">	}</span>
+
+	 /**
+     * Constructs a Loan with all fields specified.
+     *
+     * @param loanId the loan ID
+     * @param userId the user ID
+     * @param bookId the book ID
+     * @param cdId the CD ID
+     * @param loanDate the loan date
+     * @param dueDate the due date
+     */
+<span class="fc" id="L52">	public Loan(int loanId, int userId, int bookId, int cdId, LocalDate loanDate, LocalDate dueDate) {</span>
+<span class="fc" id="L53">		this.loanId = loanId;</span>
+<span class="fc" id="L54">		this.userId = userId;</span>
+<span class="fc" id="L55">		this.bookId = bookId;</span>
+<span class="fc" id="L56">		this.cdId = cdId;</span>
+<span class="fc" id="L57">		this.loanDate = loanDate;</span>
+<span class="fc" id="L58">		this.dueDate = dueDate;</span>
+
+<span class="fc" id="L60">	}</span>
+
+	/**
+     * Constructs a Loan for a specific user and book, with default loan and due dates.
+     *
+     * @param userid the ID of the user
+     * @param bookid the ID of the book
+     */
+<span class="fc" id="L68">	public Loan(String userid, String bookid) {</span>
+
+<span class="fc" id="L70">		this.userId = Integer.parseInt(userid);</span>
+<span class="fc" id="L71">		this.bookId = Integer.parseInt(bookid);</span>
+
+<span class="fc" id="L73">		this.loanDate = LocalDate.now();</span>
+<span class="fc" id="L74">		this.dueDate = loanDate.plusDays(28);</span>
+<span class="fc" id="L75">		this.cdId = 0;</span>
+
+<span class="fc" id="L77">	}</span>
+
+<span class="fc" id="L79">	public Loan() {</span>
+<span class="fc" id="L80">        this.loanId = 0;</span>
+<span class="fc" id="L81">        this.userId = 0;</span>
+<span class="fc" id="L82">        this.bookId = 0;</span>
+<span class="fc" id="L83">        this.cdId = 0;</span>
+<span class="fc" id="L84">        this.loanDate = LocalDate.now();</span>
+<span class="fc" id="L85">        this.dueDate = loanDate.plusDays(28);</span>
+<span class="fc" id="L86">    }</span>
+
+	
+	  /** @return the book ID */
+    public Integer getBookId() {
+<span class="fc" id="L91">        return bookId;</span>
+    }
+
+    /** @return the CD ID */
+    public Integer getCdId() {
+<span class="fc" id="L96">        return cdId;</span>
+    }
+
+    /** @return the due date */
+    public LocalDate getDueDate() {
+<span class="fc" id="L101">        return dueDate;</span>
+    }
+
+    /** @return the loan date */
+    public LocalDate getLoanDate() {
+<span class="fc" id="L106">        return loanDate;</span>
+    }
+
+    /** @return the loan ID */
+    public Integer getLoanId() {
+<span class="fc" id="L111">        return loanId;</span>
+    }
+
+    /** @return the user ID */
+    public Integer getUserId() {
+<span class="fc" id="L116">        return userId;</span>
+    }
+
+    /** @param bookId sets the book ID */
+    public void setBookId(Integer bookId) {
+<span class="fc" id="L121">        this.bookId = bookId;</span>
+<span class="fc" id="L122">    }</span>
+
+    /** @param cdId sets the CD ID */
+    public void setCdId(Integer cdId) {
+<span class="fc" id="L126">        this.cdId = cdId;</span>
+<span class="fc" id="L127">    }</span>
+
+    /** @param dueDate sets the due date */
+    public void setDueDate(LocalDate dueDate) {
+<span class="fc" id="L131">        this.dueDate = dueDate;</span>
+<span class="fc" id="L132">    }</span>
+
+    /** @param loanDate sets the loan date */
+    public void setLoanDate(LocalDate loanDate) {
+<span class="fc" id="L136">        this.loanDate = loanDate;</span>
+<span class="fc" id="L137">    }</span>
+
+    /** @param loanId sets the loan ID */
+    public void setLoanId(Integer loanId) {
+<span class="fc" id="L141">        this.loanId = loanId;</span>
+<span class="fc" id="L142">    }</span>
+
+    /** @param userId sets the user ID */
+    public void setUserId(Integer userId) {
+<span class="fc" id="L146">        this.userId = userId;</span>
+<span class="fc" id="L147">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

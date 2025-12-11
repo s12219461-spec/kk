@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Fine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">modl</a> &gt; <span class="el_source">Fine.java</span></div><h1>Fine.java</h1><pre class="source lang-java linenums">package modl;
+
+import java.math.BigDecimal;
+import java.sql.Date;
+import java.time.LocalDate;
+
+/**
+ * Represents a Fine in the library management system.
+ * Contains information about the fine amount, associated loan, status, and issued date.
+ * Provides constructors, getters, and setters for all fields.
+ * 
+ * @author Khadeja and Masa
+ * @version 1.0
+ * @since 2025
+ */
+public class Fine {
+
+<span class="fc" id="L18">	private int fine_id = 0;</span>
+<span class="fc" id="L19">	private int loan_id = 0;</span>
+<span class="fc" id="L20">	private int amount = 0;</span>
+<span class="fc" id="L21">	private boolean activestatus = false;</span>
+<span class="fc" id="L22">	private LocalDate issued_date = null;</span>
+
+	/**
+     * Default constructor initializing fields with default values.
+     */
+<span class="fc" id="L27">	public Fine() {</span>
+<span class="fc" id="L28">		this.fine_id = fine_id;</span>
+<span class="fc" id="L29">		this.loan_id = loan_id;</span>
+<span class="fc" id="L30">		this.amount = amount;</span>
+<span class="fc" id="L31">		this.activestatus = activestatus;</span>
+<span class="fc" id="L32">		this.issued_date = issued_date;	}</span>
+
+	 /**
+     * Constructs a Fine with all fields specified.
+     *
+     * @param fineid the fine ID
+     * @param loanid the associated loan ID
+     * @param amount the amount of the fine
+     * @param activestatus the status of the fine
+     * @param issued_date the date the fine was issued
+     */
+<span class="fc" id="L43">	public Fine(int fineid, int loanid, int amount, boolean activestatus, LocalDate issued_date) {</span>
+<span class="fc" id="L44">		this.fine_id = fineid;</span>
+<span class="fc" id="L45">		this.loan_id = loanid;</span>
+<span class="fc" id="L46">		this.amount = amount;</span>
+<span class="fc" id="L47">		this.activestatus = activestatus;</span>
+<span class="fc" id="L48">		this.issued_date = issued_date;</span>
+<span class="fc" id="L49">	}</span>
+
+	 /**
+     * Constructs a Fine with default amount and inactive status.
+     *
+     * @param startdate the date the fine is issued
+     * @param loanid the associated loan ID
+     */
+<span class="fc" id="L57">	public Fine(LocalDate startdate, int loanid) {</span>
+<span class="fc" id="L58">		this.loan_id = loanid;</span>
+<span class="fc" id="L59">		this.issued_date = startdate;</span>
+<span class="fc" id="L60">		this.amount = 10;</span>
+<span class="fc" id="L61">		this.activestatus = false;</span>
+<span class="fc" id="L62">	}</span>
+
+	/** @return the amount of the fine */
+    public int getAmount() {
+<span class="fc" id="L66">        return amount;</span>
+    }
+
+    /** @return the date the fine was issued */
+    public LocalDate getDateIssued() {
+<span class="fc" id="L71">        return issued_date;</span>
+    }
+
+    /** @return the fine ID */
+    public Integer getFineId() {
+<span class="fc" id="L76">        return fine_id;</span>
+    }
+
+    /** @return the loan ID associated with the fine */
+    public Integer getLoanId() {
+<span class="fc" id="L81">        return loan_id;</span>
+    }
+
+    /** @return true if the fine is active, false otherwise */
+    public boolean getstatus() {
+<span class="fc" id="L86">        return activestatus;</span>
+    }
+
+    /** @param amount sets the fine amount */
+    public void setAmount(int amount) {
+<span class="fc" id="L91">        this.amount = amount;</span>
+<span class="fc" id="L92">    }</span>
+
+    /** @param dateIssued sets the date the fine was issued */
+    public void setDateIssued(LocalDate dateIssued) {
+<span class="fc" id="L96">        this.issued_date = dateIssued;</span>
+<span class="fc" id="L97">    }</span>
+
+    /** @param fineId sets the fine ID */
+    public void setFineId(Integer fineId) {
+<span class="fc" id="L101">        this.fine_id = fineId;</span>
+<span class="fc" id="L102">    }</span>
+
+    /** @param loanId sets the associated loan ID */
+    public void setLoanId(Integer loanId) {
+<span class="fc" id="L106">        this.loan_id = loanId;</span>
+<span class="fc" id="L107">    }</span>
+
+    /** @param activestatus sets the status of the fine */
+    public void setStatus(boolean activestatus) {
+<span class="fc" id="L111">        this.activestatus = activestatus;</span>
+<span class="fc" id="L112">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

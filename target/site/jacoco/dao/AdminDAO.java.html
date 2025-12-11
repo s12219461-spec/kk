@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">dao</a> &gt; <span class="el_source">AdminDAO.java</span></div><h1>AdminDAO.java</h1><pre class="source lang-java linenums">package dao;
+/*hhhhhh*/
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import modl.User;
+import modl.Admin;
+
+/**
+ * AdminDAO handles admin-related database operations including authentication,
+ * adding admins, and managing users.
+ * Provides methods for admin login, retrieval, addition, and user management.
+ * 
+ * @author khadeja and masa
+ * @version 1.0
+ * @since 2025
+ */
+<span class="fc" id="L19">public class AdminDAO extends BaseDAO {</span>
+	
+	
+	 /**
+     * Authenticates an admin using username and email.
+     *
+     * @param username the admin's username
+     * @param email    the admin's email
+     * @return true if admin exists with the given credentials, false otherwise
+     */
+	public boolean login(String username, String email) {
+<span class="fc" id="L30">        String sql = &quot;SELECT 1 FROM admins WHERE username = ? AND email = ?&quot;;</span>
+<span class="fc" id="L31">        try (Connection con = getConnection();</span>
+<span class="fc" id="L32">             PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L34">            ps.setString(1, username);</span>
+<span class="fc" id="L35">            ps.setString(2, email);</span>
+
+<span class="fc" id="L37">            ResultSet rs = ps.executeQuery();</span>
+<span class="fc" id="L38">            return rs.next();</span>
+
+<span class="fc" id="L40">        } catch (SQLException e) {</span>
+<span class="fc" id="L41">            e.printStackTrace();</span>
+<span class="fc" id="L42">            return false;</span>
+        }
+    }
+
+	 /**
+     * Adds a new admin to the database.
+     *
+     * @param admin the Admin object containing admin details
+     */
+    public void addAdmin(Admin admin) {
+<span class="fc" id="L52">        String sql = &quot;INSERT INTO public.admins (username, password, email) VALUES (?, ?, ?)&quot;;</span>
+<span class="fc" id="L53">        try (Connection con = getConnection();</span>
+<span class="fc" id="L54">             PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L56">            ps.setString(1, admin.getUsername());</span>
+<span class="fc" id="L57">            ps.setString(2, admin.getPassword());</span>
+<span class="fc" id="L58">            ps.setString(3, admin.getEmail());</span>
+<span class="fc" id="L59">            ps.executeUpdate();</span>
+
+<span class="fc" id="L61">        } catch (SQLException e) {</span>
+<span class="fc" id="L62">        	e.printStackTrace();   }</span>
+<span class="fc" id="L63">    }</span>
+
+    /**
+     * Finds an admin by ID and email.
+     *
+     * @param id    the admin's ID
+     * @param email the admin's email
+     * @return Admin object if found, null otherwise
+     */
+    public Admin findByIdAndEmail(int id, String email) {
+<span class="fc" id="L73">        String sql = &quot;SELECT * FROM public.admins WHERE admin_id = ? AND email = ?&quot;;</span>
+<span class="fc" id="L74">        try (Connection con = getConnection();</span>
+<span class="fc" id="L75">             PreparedStatement ps = con.prepareStatement(sql)) {</span>
+<span class="fc" id="L76">           ps.setInt(1, id);</span>
+<span class="fc" id="L77">            ps.setString(2, email.trim().toLowerCase());</span>
+
+<span class="fc" id="L79">            ResultSet rs = ps.executeQuery();</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">            if (rs.next()) {</span>
+<span class="fc" id="L81">                return new Admin(</span>
+<span class="fc" id="L82">                        rs.getInt(&quot;admin_id&quot;),</span>
+<span class="fc" id="L83">                        rs.getString(&quot;username&quot;),</span>
+<span class="fc" id="L84">                        rs.getString(&quot;password&quot;),</span>
+<span class="fc" id="L85">                        rs.getString(&quot;email&quot;)</span>
+                );
+            }
+
+<span class="pc bpc" id="L89" title="2 of 4 branches missed.">        } catch (SQLException e) {</span>
+<span class="fc" id="L90">            e.printStackTrace();</span>
+<span class="fc" id="L91">        }</span>
+<span class="fc" id="L92">        return null;</span>
+    }
+
+    /**
+     * Adds a new user to the database.
+     *
+     * @param u the User object containing user details
+     * @return true if the insertion was successful, false otherwise
+     */
+    public boolean addUser(User u) {
+<span class="fc" id="L102">        String sql = &quot;INSERT INTO public.users (full_name, email, phone, address, membership_date) VALUES (?, ?, ?, ?, ?)&quot;;</span>
+<span class="fc" id="L103">        try (Connection con = getConnection();</span>
+<span class="fc" id="L104">             PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L106">            ps.setString(1, u.getFull_name());</span>
+<span class="fc" id="L107">            ps.setString(2, u.getEmail());</span>
+<span class="fc" id="L108">            ps.setString(3, u.getPhone());</span>
+<span class="fc" id="L109">            ps.setString(4, u.getAddress());</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">            ps.setDate(5, u.getMembership_date() != null ? new java.sql.Date(u.getMembership_date().getTime())</span>
+<span class="fc" id="L111">                                                         : new java.sql.Date(System.currentTimeMillis()));</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">            return ps.executeUpdate() &gt; 0;</span>
+
+<span class="fc" id="L114">        } catch (SQLException e) {</span>
+<span class="fc" id="L115">            e.printStackTrace();</span>
+<span class="fc" id="L116">            return false;</span>
+        }
+    }
+
+    /**
+     * Retrieves users who are eligible (i.e., users with no active loans).
+     *
+     * @return a list of eligible User objects
+     */
+    public List&lt;User&gt; findEligibleUsers() {
+<span class="fc" id="L126">        List&lt;User&gt; list = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L128">        String sql =</span>
+            &quot;SELECT u.user_id, u.full_name, u.email &quot; +
+            &quot;FROM users u &quot; +
+            &quot;LEFT JOIN loans l ON u.user_id = l.user_id &quot; +
+            &quot;WHERE l.loan_id IS NULL&quot;;
+
+<span class="fc" id="L134">        try (Connection con = getConnection();</span>
+<span class="fc" id="L135">             PreparedStatement ps = con.prepareStatement(sql);</span>
+<span class="fc" id="L136">             ResultSet rs = ps.executeQuery()) {</span>
+
+<span class="fc bfc" id="L138" title="All 2 branches covered.">            while (rs.next()) {</span>
+<span class="fc" id="L139">                User u = new User(</span>
+<span class="fc" id="L140">                        rs.getString(&quot;full_name&quot;),</span>
+<span class="fc" id="L141">                        rs.getString(&quot;email&quot;),</span>
+                        &quot;&quot;,
+                        &quot;&quot;,
+                        null
+                );
+<span class="fc" id="L146">                u.setUser_id(rs.getInt(&quot;user_id&quot;));</span>
+<span class="fc" id="L147">                list.add(u);</span>
+<span class="fc" id="L148">            }</span>
+
+<span class="fc" id="L150">        } catch (SQLException e) {</span>
+<span class="fc" id="L151">            e.printStackTrace();</span>
+<span class="fc" id="L152">        }</span>
+
+<span class="fc" id="L154">        return list;</span>
+    }
+    /**
+     * Deletes a user by their ID.
+     *
+     * @param id the user's ID
+     * @return true if a row was deleted, false otherwise
+     */
+    public boolean deleteUserById(int id) {
+<span class="fc" id="L163">        String sql = &quot;DELETE FROM public.users WHERE user_id = ?&quot;;</span>
+<span class="fc" id="L164">        try (Connection con = getConnection();</span>
+<span class="fc" id="L165">             PreparedStatement ps = con.prepareStatement(sql)) {</span>
+
+<span class="fc" id="L167">            ps.setInt(1, id);</span>
+<span class="fc" id="L168">            int rows = ps.executeUpdate();</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">            return rows &gt; 0;</span>
+
+<span class="fc" id="L171">        } catch (SQLException e) {</span>
+<span class="fc" id="L172">            e.printStackTrace();</span>
+<span class="fc" id="L173">            return false;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

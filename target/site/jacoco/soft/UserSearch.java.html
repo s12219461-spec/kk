@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserSearch.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">soft3</a> &gt; <a href="index.source.html" class="el_package">soft</a> &gt; <span class="el_source">UserSearch.java</span></div><h1>UserSearch.java</h1><pre class="source lang-java linenums">
+package soft;
+
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+import modl.Book;
+import service.BookService;
+import service.FindeBooks;
+import service.FindeByAuthor;
+import service.FindeById;
+import service.FindeByTitle;
+
+public class UserSearch extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    protected JPanel contentPane;
+    protected JPanel booktable;
+    protected JTextField theauthor;
+    protected JTextField theisbn;
+    protected JTextField thetitle;
+
+<span class="fc" id="L29">    protected final Action actionBack = new SwingActionBack();</span>
+<span class="fc" id="L30">    protected final Action actionByAuthor = new SwingActionByAuthor();</span>
+<span class="fc" id="L31">    protected final Action actionById = new SwingActionById();</span>
+<span class="fc" id="L32">    protected final Action actionByTitle = new SwingActionByTitle();</span>
+<span class="fc" id="L33">    protected final Action actionShowAll = new SwingActionShowAll();</span>
+
+    // SwingActions
+    protected class SwingActionBack extends AbstractAction {
+<span class="fc" id="L37">        public SwingActionBack() {</span>
+<span class="fc" id="L38">            putValue(NAME, &quot;&lt;--&quot;);</span>
+<span class="fc" id="L39">            putValue(SHORT_DESCRIPTION, &quot;Go back to main menu&quot;);</span>
+<span class="fc" id="L40">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="nc" id="L44">            UserMain mainFrame = createUserMain();</span>
+<span class="nc" id="L45">            mainFrame.setVisible(true);</span>
+<span class="nc" id="L46">            mainFrame.setLocationRelativeTo(null);</span>
+<span class="nc" id="L47">            dispose();</span>
+<span class="nc" id="L48">        }</span>
+    }
+
+    protected class SwingActionByAuthor extends AbstractAction {
+<span class="fc" id="L52">        public SwingActionByAuthor() {</span>
+<span class="fc" id="L53">            putValue(NAME, &quot;search by author&quot;);</span>
+<span class="fc" id="L54">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="nc" id="L58">            String author = theauthor.getText().trim();</span>
+<span class="nc" id="L59">            FindeBooks finder = new FindeBooks();</span>
+<span class="nc" id="L60">            finder.setStratgy(new FindeByAuthor());</span>
+<span class="nc" id="L61">            List&lt;Book&gt; books = finder.findeBook(author);</span>
+<span class="nc" id="L62">            makeatablelist(books);</span>
+<span class="nc" id="L63">        }</span>
+    }
+
+    protected class SwingActionById extends AbstractAction {
+<span class="fc" id="L67">        public SwingActionById() {</span>
+<span class="fc" id="L68">            putValue(NAME, &quot;search by id&quot;);</span>
+<span class="fc" id="L69">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="nc" id="L73">            String id = theisbn.getText().trim();</span>
+<span class="nc" id="L74">            FindeBooks finder = new FindeBooks();</span>
+<span class="nc" id="L75">            finder.setStratgy(new FindeById());</span>
+<span class="nc" id="L76">            List&lt;Book&gt; books = finder.findeBook(id);</span>
+<span class="nc" id="L77">            makeatablelist(books);</span>
+<span class="nc" id="L78">        }</span>
+    }
+
+    protected class SwingActionByTitle extends AbstractAction {
+<span class="fc" id="L82">        public SwingActionByTitle() {</span>
+<span class="fc" id="L83">            putValue(NAME, &quot;search by title&quot;);</span>
+<span class="fc" id="L84">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+<span class="nc" id="L88">            String title = thetitle.getText().trim();</span>
+<span class="nc" id="L89">            FindeBooks finder = new FindeBooks();</span>
+<span class="nc" id="L90">            finder.setStratgy(new FindeByTitle());</span>
+<span class="nc" id="L91">            List&lt;Book&gt; books = finder.findeBook(title);</span>
+<span class="nc" id="L92">            makeatablelist(books);</span>
+<span class="nc" id="L93">        }</span>
+    }
+
+    protected class SwingActionShowAll extends AbstractAction {
+<span class="fc" id="L97">        public SwingActionShowAll() {</span>
+<span class="fc" id="L98">            putValue(NAME, &quot;show all books&quot;);</span>
+<span class="fc" id="L99">        }</span>
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+<span class="nc" id="L104">                BookService b = new BookService();</span>
+<span class="nc" id="L105">                List&lt;Book&gt; books = b.findeAllBooks();</span>
+<span class="nc" id="L106">                makeatablelist(books);</span>
+<span class="nc" id="L107">            } catch (SQLException ex) {</span>
+<span class="nc" id="L108">                ex.printStackTrace();</span>
+<span class="nc" id="L109">            }</span>
+<span class="nc" id="L110">        }</span>
+    }
+
+    // ----------------------------
+    // Constructor
+    // ----------------------------
+<span class="fc" id="L116">    public UserSearch() {</span>
+<span class="fc" id="L117">        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="fc" id="L118">        setBounds(100, 100, 811, 569);</span>
+<span class="fc" id="L119">        contentPane = new JPanel();</span>
+<span class="fc" id="L120">        contentPane.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L121">        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));</span>
+<span class="fc" id="L122">        setContentPane(contentPane);</span>
+<span class="fc" id="L123">        contentPane.setLayout(null);</span>
+
+        // Panel for table
+<span class="fc" id="L126">        JPanel panel = new JPanel();</span>
+<span class="fc" id="L127">        panel.setBackground(new Color(189, 183, 107));</span>
+<span class="fc" id="L128">        panel.setBounds(10, 297, 778, 225);</span>
+<span class="fc" id="L129">        contentPane.add(panel);</span>
+
+<span class="fc" id="L131">        booktable = new JPanel();</span>
+<span class="fc" id="L132">        booktable.setForeground(new Color(139, 69, 19));</span>
+<span class="fc" id="L133">        panel.add(booktable);</span>
+<span class="fc" id="L134">        booktable.setLayout(new BorderLayout());</span>
+<span class="fc" id="L135">        booktable.setBackground(new Color(143, 188, 143));</span>
+
+        // Text fields
+<span class="fc" id="L138">        theauthor = new JTextField(&quot;      author&quot;);</span>
+<span class="fc" id="L139">        theauthor.setBounds(97, 49, 142, 18);</span>
+<span class="fc" id="L140">        theauthor.setForeground(new Color(85, 107, 47));</span>
+<span class="fc" id="L141">        theauthor.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 12));</span>
+<span class="fc" id="L142">        contentPane.add(theauthor);</span>
+
+<span class="fc" id="L144">        theisbn = new JTextField(&quot;      isbn&quot;);</span>
+<span class="fc" id="L145">        theisbn.setBounds(97, 92, 142, 18);</span>
+<span class="fc" id="L146">        theisbn.setForeground(new Color(85, 107, 47));</span>
+<span class="fc" id="L147">        theisbn.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 12));</span>
+<span class="fc" id="L148">        contentPane.add(theisbn);</span>
+
+<span class="fc" id="L150">        thetitle = new JTextField(&quot;      title&quot;);</span>
+<span class="fc" id="L151">        thetitle.setBounds(97, 138, 142, 18);</span>
+<span class="fc" id="L152">        thetitle.setForeground(new Color(85, 107, 47));</span>
+<span class="fc" id="L153">        thetitle.setFont(new Font(&quot;Sitka Text&quot;, Font.BOLD | Font.ITALIC, 12));</span>
+<span class="fc" id="L154">        contentPane.add(thetitle);</span>
+
+        // Buttons
+<span class="fc" id="L157">        JButton btnBack = new JButton();</span>
+<span class="fc" id="L158">        btnBack.setAction(actionBack);</span>
+<span class="fc" id="L159">        btnBack.setBounds(10, 10, 76, 18);</span>
+<span class="fc" id="L160">        btnBack.setBackground(new Color(143, 188, 143));</span>
+<span class="fc" id="L161">        contentPane.add(btnBack);</span>
+
+<span class="fc" id="L163">        JButton byAuthor = new JButton();</span>
+<span class="fc" id="L164">        byAuthor.setAction(actionByAuthor);</span>
+<span class="fc" id="L165">        byAuthor.setBounds(418, 50, 176, 20);</span>
+<span class="fc" id="L166">        contentPane.add(byAuthor);</span>
+
+<span class="fc" id="L168">        JButton byId = new JButton();</span>
+<span class="fc" id="L169">        byId.setAction(actionById);</span>
+<span class="fc" id="L170">        byId.setBounds(418, 93, 176, 20);</span>
+<span class="fc" id="L171">        contentPane.add(byId);</span>
+
+<span class="fc" id="L173">        JButton byTitle = new JButton();</span>
+<span class="fc" id="L174">        byTitle.setAction(actionByTitle);</span>
+<span class="fc" id="L175">        byTitle.setBounds(418, 139, 176, 20);</span>
+<span class="fc" id="L176">        contentPane.add(byTitle);</span>
+
+<span class="fc" id="L178">        JButton showAll = new JButton();</span>
+<span class="fc" id="L179">        showAll.setAction(actionShowAll);</span>
+<span class="fc" id="L180">        showAll.setBounds(618, 265, 154, 24);</span>
+<span class="fc" id="L181">        contentPane.add(showAll);</span>
+<span class="fc" id="L182">    }</span>
+
+    // Table
+    public void makeatablelist(List&lt;Book&gt; books) {
+<span class="nc bnc" id="L186" title="All 4 branches missed.">        if (books != null &amp;&amp; !books.isEmpty()) {</span>
+<span class="nc" id="L187">            String[] columnNames = { &quot;ISBN&quot;, &quot;Author&quot;, &quot;Category&quot;, &quot;Title&quot;, &quot;Copies&quot; };</span>
+<span class="nc" id="L188">            Object[][] data = new Object[books.size()][5];</span>
+
+<span class="nc bnc" id="L190" title="All 2 branches missed.">            for (int i = 0; i &lt; books.size(); i++) {</span>
+<span class="nc" id="L191">                Book b = books.get(i);</span>
+<span class="nc" id="L192">                data[i][0] = b.getIsbn();</span>
+<span class="nc" id="L193">                data[i][1] = b.getAuthor();</span>
+<span class="nc" id="L194">                data[i][2] = b.getCategory();</span>
+<span class="nc" id="L195">                data[i][3] = b.getTitle();</span>
+<span class="nc" id="L196">                data[i][4] = b.getAvailable_copies();</span>
+            }
+
+<span class="nc" id="L199">            JTable table = new JTable(data, columnNames);</span>
+<span class="nc" id="L200">            JScrollPane scrollPane = new JScrollPane(table);</span>
+
+<span class="nc" id="L202">            booktable.removeAll();</span>
+<span class="nc" id="L203">            booktable.setLayout(new BorderLayout());</span>
+<span class="nc" id="L204">            booktable.add(scrollPane, BorderLayout.CENTER);</span>
+<span class="nc" id="L205">            booktable.revalidate();</span>
+<span class="nc" id="L206">            booktable.repaint();</span>
+
+<span class="nc" id="L208">        } else {</span>
+<span class="nc" id="L209">            JOptionPane.showMessageDialog(this, &quot;No books found!&quot;, &quot;Search&quot;, JOptionPane.WARNING_MESSAGE);</span>
+        }
+<span class="nc" id="L211">    }</span>
+
+    // يمكن إعادة تعريفها للاختبارات
+    protected UserMain createUserMain() {
+<span class="nc" id="L215">        return new UserMain();</span>
+    }
+
+    // Getters للأزرار وحقول النص    // ----------------------------
+<span class="fc" id="L219">    public JButton getBackButton() { return new JButton(actionBack); }</span>
+<span class="fc" id="L220">    public JButton getAuthorButton() { return new JButton(actionByAuthor); }</span>
+<span class="fc" id="L221">    public JButton getIsbnButton() { return new JButton(actionById); }</span>
+<span class="fc" id="L222">    public JButton getTitleButton() { return new JButton(actionByTitle); }</span>
+<span class="fc" id="L223">    public JButton getShowAllButton() { return new JButton(actionShowAll); }</span>
+
+<span class="fc" id="L225">    public JTextField getAuthorTextField() { return theauthor; }</span>
+<span class="fc" id="L226">    public JTextField getIsbnTextField() { return theisbn; }</span>
+<span class="fc" id="L227">    public JTextField getTitleTextField() { return thetitle; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
